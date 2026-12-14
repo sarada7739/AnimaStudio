@@ -1,0 +1,44 @@
+.prompt-actions { flex-wrap:wrap; gap:4px 8px; }
+.prompt-actions label { margin-right:auto; }
+.prompt-actions button { min-height:24px; white-space:nowrap; }
+.favorite-trigger { gap:4px; color:var(--accent); }
+.favorite-trigger svg, #favorites-title svg { width:15px; height:15px; color:var(--accent); }
+.favorite-trigger:hover svg { fill:currentColor; }
+body:has(#favorites-dialog[open]) { overflow:hidden; }
+#favorites-dialog { width:min(590px,94vw); scrollbar-width:thin; }
+#favorites-dialog header { position:sticky; top:0; background:var(--panel); z-index:1; }
+#favorites-title { display:flex; align-items:center; gap:7px; }
+#favorites-mode { font-size:12px; font-weight:400; color:var(--accent); }
+#favorites-dialog .extra-body { grid-template-columns:minmax(0,1fr); }
+#favorites-dialog .row { gap:10px; }
+#favorite-form { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; padding-bottom:14px; border-bottom:1px solid var(--line); }
+#favorites-dialog input, #favorite-text {
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:9px 11px;
+  background:var(--field);
+  color:var(--ink);
+  min-width:0;
+  flex:1;
+}
+#favorite-text { width:100%; resize:vertical; min-height:64px; }
+#favorites-dialog input:focus, #favorite-text:focus { outline:none; border-color:var(--accent); }
+#favorite-save { min-width:76px; min-height:39px; }
+#favorite-message { color:#9ceac9; }
+#favorite-message.problem { color:#ffad99; }
+#favorites-search { max-width:65%; }
+#favorites-empty { padding:18px 0; text-align:center; }
+#favorites-list { display:grid; gap:10px; min-width:0; }
+#favorites-list article { min-width:0; border:1px solid var(--line); border-radius:9px; padding:12px; overflow-wrap:anywhere; }
+#favorites-list p { white-space:pre-wrap; margin:5px 0 10px; max-height:6.6em; overflow:auto; scrollbar-width:thin; }
+#favorites-list article > div { display:flex; gap:6px; }
+#favorites-list button { padding:7px 12px; color:var(--muted); }
+#favorites-list button:first-child { margin-right:auto; }
+#favorites-list .use { color:var(--accent); background:#ff936815; border:1px solid #ff9c7655; }
+#favorites-list .danger { color:#ffad99; }
+#favorites-list button:hover { background:#36373e; color:var(--ink); }
+@media(max-width:480px) {
+  #favorites-dialog input, #favorite-text { font-size:16px; }
+  #favorites-dialog input::placeholder { font-size:12px; }
+  #favorites-list button, .prompt-actions button { min-height:36px; }
+}

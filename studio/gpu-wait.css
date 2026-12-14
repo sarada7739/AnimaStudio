@@ -1,0 +1,25 @@
+#gpu-dialog {
+  width:min(440px, 94vw);
+  max-height:94dvh;
+  padding:22px;
+  background:var(--panel);
+  color:var(--ink);
+  border:1px solid #46484f;
+  border-radius:14px;
+  font-size:13px;
+  line-height:1.75;
+}
+#gpu-dialog::backdrop { background:#06070bcc; }
+#gpu-title { font-size:17px; margin:0 0 12px; }
+#gpu-title::before {
+  content:""; display:inline-block; width:8px; height:8px;
+  border-radius:50%; margin:0 10px 2px 0; background:#e0b273;
+}
+#gpu-reason { background:var(--field); padding:10px 14px; border-radius:8px; }
+#gpu-policy { color:#b9bbc5; margin:12px 0 18px; }
+#gpu-dialog > div { display:flex; flex-wrap:wrap; gap:10px; }
+#gpu-dialog button { flex:1 0 116px; min-height:42px; border:1px solid #56575e; }
+#gpu-cancel:hover { background:var(--line); }
+#gpu-check { background:var(--accent); color:#30170d; font-weight:600; }
+#gpu-check:enabled:hover { background:#ffb18e; }
+#gpu-check:disabled { opacity:.65; }

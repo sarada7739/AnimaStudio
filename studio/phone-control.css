@@ -1,0 +1,49 @@
+#phone-open {
+  gap:5px;
+  padding:6px 10px;
+  font-size:12px;
+  border:1px solid var(--line);
+  background:#25262b;
+  white-space:nowrap;
+}
+#phone-open svg { width:16px; height:16px; }
+#phone-open.active { color:#9ceac9; border-color:#73d7b483; }
+#phone-open.active::after { content:""; width:6px; height:6px; border-radius:50%; background:#84e5bc; }
+#phone-open:hover { border-color:var(--accent); }
+@media(max-width:790px) {
+  #phone-open { padding:5px; }
+  #phone-open span { position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden; }
+  .brand {gap:8px}
+}
+@media (max-width:370px) {
+  .masthead { padding-inline:10px; }
+  .brand { gap:5px; }
+  .brand .mark { display:none; }
+  #status { gap:6px; }
+}
+#phone-dialog { width:min(460px,94vw); }
+#phone-dialog .extra-body { gap:14px; grid-template-columns:minmax(0,1fr); }
+#phone-dialog p { font-size:13px; }
+#phone-dialog #phone-status { color:var(--accent); font-weight:600; }
+#phone-setup, #phone-pair, #phone-setup label, #phone-lan, #phone-vpn { display:grid; gap:12px; grid-template-columns:minmax(0,1fr); }
+#phone-setup label { gap:6px; }
+#phone-modes { display:grid; grid-template-columns:1fr 1.12fr; gap:4px; padding:4px; background:var(--field); border:1px solid var(--line); border-radius:10px; }
+#phone-modes button { color:var(--muted); min-height:38px; font-weight:600; }
+#phone-modes button[aria-pressed=true] { background:#ff93681f; color:var(--accent); }
+.phone-actions { display:flex; align-items:center; justify-content:space-between; gap:5px; flex-wrap:wrap; }
+#phone-refresh { border:1px solid var(--line); padding:8px 12px; }
+#phone-dialog #phone-hint:not(:empty), #phone-route { background:var(--field); padding:10px 12px; border-radius:8px; }
+#phone-dialog #phone-hint { color:#ffd4ba; }
+#phone-hint:empty { display:none; }
+#phone-dialog #phone-route { color:#a9e8cf; }
+#phone-setup .phone-consent { display:flex; align-items:center; cursor:pointer; }
+.phone-consent input { width:17px; height:17px; accent-color:var(--accent); }
+#phone-qr { width:min(225px,74vw); height:auto; margin:auto; border-radius:8px; image-rendering:pixelated; }
+#phone-pair { text-align:center; gap:8px; }
+#phone-url { user-select:all; font-size:15px; }
+#phone-code { color:var(--accent); font-size:24px; letter-spacing:3px; }
+#phone-stop { background:#33272a; color:#ffc3ae; border:1px solid #73493e; padding:10px; }
+#phone-dialog #phone-error { color:#ffac98; }
+#phone-dialog summary { cursor:pointer; color:var(--muted); }
+#phone-dialog a { color:var(--accent); }
+#phone-dialog details p { margin-top:8px; }

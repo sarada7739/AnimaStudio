@@ -1,0 +1,127 @@
+/* 一般向けの制作操作。拡大や画像保存のツールとは別の行に置く。 */
+#work-panel, .work-actions, .work-line, #work-confirm, #work-dialog .row {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+#work-panel {
+  min-width:0;
+  justify-content:space-between;
+  padding:11px 20px;
+  background:var(--panel);
+  border-top:1px solid var(--line);
+  font-size:13px;
+}
+.work-line { min-height:22px; gap:10px; }
+#work-status { display:flex; align-items:center; gap:7px; font-weight:600; }
+#work-status::before {
+  content:""; width:7px; height:7px; border-radius:50%; background:#858692;
+}
+[data-state=active] #work-status::before { background:var(--accent); }
+[data-state=paused] #work-status::before { background:#e6bf77; }
+[data-state=accept] #work-status::before { background:#85dbb6; }
+#work-hint { font-size:12px; color:var(--muted); margin-top:2px; }
+#work-time { font-weight:500; color:#dbdbe3; }
+#work-mark { color:#96e2c3; background:#81e2c00e; border:1px solid #81e2c044; padding:1px 6px; border-radius:5px; }
+.work-actions { flex:none; gap:6px; }
+.work-actions button, #work-dialog button, #paint-pause {
+  font-size:13px;
+  padding:7px 13px;
+  color:#dddde4;
+  background:#26272c;
+  border:1px solid #414249;
+  white-space:nowrap;
+}
+.work-actions button:enabled:hover, #work-dialog button:enabled:hover, #paint-pause:hover {
+  border-color:#80828d;
+  background:#303137;
+}
+.work-actions button:disabled, #work-dialog button:disabled { opacity:.45; }
+#work-accept { color:var(--accent); }
+#work-stats { margin-left:5px; background:transparent; border-color:transparent; color:var(--accent); }
+#work-stats svg { width:16px; height:16px; stroke-width:2.5; }
+#work-pause { color:var(--accent); font-size:12px; padding:2px 4px; }
+#work-pause:disabled { color:var(--muted); }
+#paint-pause { padding:3px 10px; font-size:12px; }
+#work-undo { color:var(--accent); }
+@container preview (max-width:730px) {
+  #work-panel { flex-wrap:wrap; padding:9px 14px; }
+  .work-actions { flex-wrap:wrap; flex:0 1 auto; }
+  .work-actions button { padding:7px 10px; }
+  #work-accept { min-width:60px; }
+}
+@container preview (max-width:505px) {
+  #work-panel { align-items:stretch; flex-direction:column; }
+  .work-actions { width:100%; }
+  .work-actions button { flex:1; }
+  #work-stats { margin-left:auto; flex:0 0 auto; }
+}
+@media(max-width:390px) {
+  #inpaint-dialog:has(#paint-pause:not([hidden])) #paint-dimensions { display:none; }
+}
+
+/* 集計は決定済みと進行中を明確に分ける。 */
+#work-dialog {
+  width:min(560px,94vw);
+  max-width:100vw;
+  max-height:94dvh;
+  padding:0;
+  background:var(--panel);
+  color:var(--ink);
+  border:1px solid #46484f;
+  border-radius:14px;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+#work-dialog::backdrop { background:#06070bcc; }
+#work-dialog header {
+  padding:12px 16px 12px 22px;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  background:var(--panel);
+}
+#work-title { font-size:17px; margin:0; }
+#work-title small { margin-left:6px; font-size:12px; color:var(--muted); font-weight:400; }
+#work-dialog #work-close { font-size:22px; width:32px; height:32px; border:0; background:transparent; }
+#work-dialog #work-close:hover { background:#32343b; }
+.work-body { padding:16px 22px 18px; font-size:13px; }
+.work-sub, #work-dialog details p { font-size:12px; color:#b3b5c0; line-height:1.7; }
+#work-dialog dl {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:12px 0 16px;
+}
+#work-dialog dt { color:#c7c8d0; font-size:12px; }
+#work-dialog dd { font-weight:600; margin:3px 0 0; overflow-wrap:anywhere; }
+.work-totals { background:#26272d; border-radius:9px; padding:12px 14px; }
+.work-totals dd { font-size:19px; }
+.work-totals div:first-child dd { color:var(--accent); }
+.work-counts { padding-inline:14px; }
+.work-counts dd { font-size:15px; }
+#work-dialog table { width:100%; border-collapse:collapse; margin-bottom:8px; }
+#work-dialog th { color:#c1c2cb; text-align:left; font-weight:400; }
+#work-dialog th, #work-dialog td { padding:4px 6px; }
+#work-dialog thead th { font-size:12px; background:#26272d; }
+#work-dialog th:not(:first-child), #work-dialog td { text-align:right; }
+#work-times tr:first-child > * { font-weight:600; color:#96e2c3; padding-top:8px; }
+#work-times tr:nth-child(n+4):nth-child(-n+8) > * { font-size:12px; color:#b5b7c0; }
+#work-times tr:nth-child(n+4):nth-child(-n+8) th { padding-left:20px; }
+#work-times tr:nth-child(9) { border-top:1px solid var(--line); }
+#work-dialog details { margin-top:13px; border-top:1px solid var(--line); padding-top:12px; }
+#work-dialog summary { cursor:pointer; color:#e0dfe6; }
+#work-dialog details p { margin-top:8px; }
+.work-reset { margin-top:12px; text-align:right; }
+#work-dialog #work-reset { color:var(--muted); border:0; background:transparent; font-size:12px; padding:3px; }
+#work-dialog #work-clear, #work-warning { color:#ffb296; }
+#work-confirm { flex-wrap:wrap; justify-content:flex-end; text-align:left; }
+#work-confirm span { margin-right:auto; }
+@media(max-width:540px) {
+  .work-body { padding:12px; font-size:12px; }
+  #work-dialog header { padding:9px 12px; }
+  .work-totals, .work-counts { padding-inline:8px; }
+  .work-totals dd { font-size:15px; }
+  #work-dialog th, #work-dialog td { padding:4px 2px; }
+  #work-times tr:nth-child(n+4):nth-child(-n+8) th { padding-left:10px; }
+}

@@ -1,0 +1,119 @@
+#reference-panel { font-size:12px; }
+#reference-actions, #reference-selection { display:flex; align-items:center; gap:8px; }
+#reference-panel button { min-height:36px; }
+#reference-panel button:disabled { opacity:.5; }
+#reference-add {
+  flex:1;
+  flex-wrap:wrap;
+  gap:1px 5px;
+  padding:5px;
+  color:#e3e4eb;
+  border:1px dashed #595b63;
+  background:var(--field);
+}
+#reference-add svg { width:15px; height:15px; color:var(--accent); }
+#reference-add small { color:var(--muted); font-size:11px; }
+#reference-add:enabled:hover { border-color:var(--accent); }
+#reference-preview { flex:none; color:var(--accent); }
+#reference-preview:enabled:hover { text-decoration:underline; }
+#reference-error { color:#ffab98; margin-top:5px; }
+#reference-selection {
+  border-radius:7px;
+  border:1px solid #56998c80;
+  background:#74e6cf0a;
+  padding:4px;
+  margin-bottom:6px;
+}
+#reference-open { flex:1; justify-content:start; text-align:left; padding:3px; color:#9ceac9; }
+#reference-open:enabled:hover { background:#74e6cf12; }
+#reference-face { width:42px; height:42px; border-radius:5px; }
+#reference-summary { display:block; color:#c3c7ce; font-size:12px; }
+#reference-remove { padding-inline:8px; }
+#reference-character {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:6px;
+  margin-bottom:8px;
+  padding:9px;
+  border:1px solid var(--line);
+  background:#ffffff03;
+  border-radius:8px;
+}
+#reference-character #reference-warning, #reference-dialog #reference-model-warning { color:var(--accent); }
+#reference-angles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+#reference-angles label { display:grid; grid-template-columns:minmax(0,1fr); gap:3px; }
+#reference-angles select, #reference-character textarea {
+  min-width:0;
+  width:100%;
+  color:var(--ink);
+  font-size:13px;
+  background:var(--field);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:6px;
+  text-overflow:ellipsis;
+}
+#reference-angles select { padding-inline:2px; min-height:34px; }
+#reference-character textarea { resize:vertical; line-height:1.45; }
+#reference-character textarea:focus { border-color:var(--accent); }
+#reference-character label { font-size:12px; font-weight:400; color:#c4c5cd; }
+#reference-panel #reference-read { color:var(--accent); min-height:30px; padding-inline:6px; background:#ff936811; }
+#reference-read:hover:enabled { text-decoration:underline; }
+#reference-clothes { display:flex; align-items:center; gap:7px; cursor:pointer; min-height:24px; }
+#reference-use-outfit { margin:0; width:16px; height:16px; accent-color:var(--accent); }
+#reference-read-status, #reference-additions { color:var(--muted); overflow-wrap:anywhere; }
+#reference-prefix { display:block; color:#9ceac9; max-height:6em; overflow:auto; scrollbar-width:thin; }
+#reference-dialog { width:min(880px, 95vw); scrollbar-width:thin; }
+#reference-loading { text-align:center; padding:36px 12px; }
+#reference-body { grid-template-columns:minmax(0, 1fr) minmax(220px, 32%); gap:20px; }
+#reference-stage {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  place-items:center;
+  background:var(--field);
+  border-radius:8px;
+  padding:4px;
+}
+#reference-canvas {
+  display:block;
+  max-width:100%;
+  max-height:min(62dvh, 640px);
+  touch-action:none;
+  cursor:move;
+}
+#reference-canvas:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+#reference-canvas[tabindex="-1"] { cursor:default; touch-action:auto; }
+#reference-options { min-width:0; display:grid; align-content:center; gap:16px; }
+#reference-options label { display:grid; min-width:0; gap:6px; }
+#reference-options input { accent-color:#74e6cf; height:24px; width:100%; margin:0; cursor:pointer; }
+#reference-size { display:grid; gap:12px; }
+#reference-percent { color:#9ceac9; }
+#reference-manual { color:var(--accent); }
+#reference-dialog footer {
+  position:sticky;
+  bottom:0;
+  background:var(--panel);
+  border-top:1px solid var(--line);
+  padding:12px 20px;
+  gap:10px;
+}
+#reference-mode { color:var(--muted); margin-right:auto; font-size:12px; }
+#reference-dialog footer button { padding-inline:14px; min-height:42px; }
+#reference-cancel:hover { background:var(--line); }
+@media (max-width:680px) {
+  #reference-body { grid-template-columns:minmax(0,1fr); padding:12px; gap:10px; }
+  #reference-canvas { max-height:40dvh; }
+  #reference-options { gap:10px; }
+  #reference-options label { gap:2px; }
+  #reference-options input { height:28px; }
+  #reference-size { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+  #reference-placement { font-size:16px; }
+  #reference-dialog footer { padding:8px 10px; gap:4px; }
+  #reference-dialog footer button { padding-inline:8px; }
+}
+@media (pointer:coarse) {
+  #reference-add small span { display:none; }
+  #reference-panel button { min-height:42px; }
+  #reference-angles select, #reference-panel #reference-read, #reference-clothes { min-height:40px; }
+  #reference-angles select { font-size:16px; }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>iPhoneから画像を作る・見る | Anima Studio</title>
+  <link rel="stylesheet" href="studio/guide/phone.css">
+</head>
+<body>
+  <header><b>Anima Studio</b><span>iPhone接続ガイド</span></header>
+  <main>
+    <section class="first">
+      <div>
+        <h1>iPhoneから画像を作る・見る</h1>
+        <p>計算と保存はPCが担当します。iPhoneはSafariから操作できます。使っている間はPCと画像スタジオを起動したままにしてください。</p>
+        <p><a href="#tailscale"><strong>外出先の4G・5Gで使う手順へ ↓</strong></a></p>
+        <h2>自宅のWi-Fiで使う</h2>
+        <ol>
+          <li><strong>自宅のWi-Fiにつなぐ</strong><p>PCとiPhoneを同じルーターにつなぎます。PCは有線でも使えます。</p></li>
+          <li><strong>PCで「iPhone接続」を開く</strong>
+            <p>「画像スタジオを起動.cmd」を実行し、左上の「使い方」の横を押します。自宅の接続先を確認してチェックを入れ、「接続を開始してQRコードを表示」を押します。</p></li>
+          <li><strong>iPhoneのカメラでQRコードを読む</strong>
+            <p>カメラに表示されたリンクをタップします。読み取れない場合はPCに表示されたアドレスをSafariで開き、8桁の番号を入力します。<a href="https://support.apple.com/ja-jp/guide/iphone/iphe8bda8762/ios" rel="noreferrer">Appleの読み取り手順</a></p></li>
+        </ol>
+        <aside>接続できるのは1台です。QRコードと番号は一度限りで5分間有効です。通信は<a href="https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/TLS" rel="noreferrer">暗号化されないHTTP</a>なので、公共・共有Wi-Fiでの使用や、接続画面の共有は避けてください。</aside>
+      </div>
+      <div class="screens">
+        <figure><img src="studio/guide/phone-editor.jpg" alt="スマホの生成画面。上部に生成と完成品、下部に画像を生成ボタン。"><figcaption>生成</figcaption></figure>
+        <figure><img src="studio/guide/phone-album.jpg" alt="完成品を新しい順に並べた例。区分を切り替えられる。"><figcaption>完成品</figcaption></figure>
+      </div>
+    </section>
+    <section id="tailscale">
+      <h2>外出先で使う準備</h2>
+      <p>まず自宅で設定し、出かける前にiPhoneのWi-Fiを切って確認します。自宅と同じ生成画面や完成品を使えます。ルーターのポート転送は不要です。</p>
+      <ol>
+        <li><strong>PCにTailscaleを入れる</strong>
+          <p>新しいPCでは<a href="https://tailscale.com/docs/install/windows" rel="noreferrer">Windowsの公式手順</a>を使ってください。</p>
+          <p>スタートメニューの「Tailscale」を開き、個人アカウントでログインします。このPCと自分のiPhoneだけを登録したネットワークをおすすめします。</p></li>
+        <li><strong>iPhoneでVPNをオンにする</strong>
+          <p><a href="https://tailscale.com/docs/install/ios" rel="noreferrer">iPhoneの公式手順</a>に沿ってTailscaleを入れ、PCと同じアカウントでログインします。VPN構成を許可し、接続をオンにします。自分のiPhoneの <code>100.</code> から始まるIPv4アドレスを確認します。</p></li>
+        <li><strong>PCで自分のiPhoneを選ぶ</strong>
+          <p>画像スタジオで「iPhone接続」→「外出先 · Tailscale」を押し、端末名とアドレスを照合してチェックを入れます。一覧にないときは「端末を再確認」を押します。自宅のWi-Fi用の接続が残っていれば先に終了してください。</p></li>
+        <li><strong>5分以内にQRコードを読む</strong>
+          <p>「接続を開始してQRコードを表示」を押し、iPhoneのカメラで読み取ります。手入力ならSafariで表示されたアドレスを開き、8桁の番号を入れます。接続先は <code>http://100.…:8192/</code> で、<a href="https://tailscale.com/docs/concepts/tailscale-encryption" rel="noreferrer">通信はTailscaleが暗号化</a>します。両端末のTailscaleをオンにしたまま使ってください。</p></li>
+        <li><strong>出発前に4G・5Gで試す</strong>
+          <p>iPhoneのWi-Fiだけを切り、同じSafariタブの「完成品」で「更新」を押します。続いて「生成」で1枚作り、表示できれば準備完了です。PCはスリープさせず、スタジオを開いたままにします。</p></li>
+      </ol>
+      <aside>許可した1台で両区分の完成品を閲覧できます。接続は最長8時間。圏外から戻ったら、Tailscaleを確認して「同じ接続に戻る」を押します。タブを閉じたときや期限が切れたときはPCで接続を開始し直します。QRコードや番号は人に見せないでください。</aside>
+    </section>
+    <section>
+      <h2>生成して、好きな絵を残す</h2>
+      <p>上の「モデル一覧」（小さい画面では四つのマスのアイコン）で見本を選ぶと、推奨設定に切り替わります。「LoRA」で対応するものを選んで「追加」し、1件ずつ強度を調整できます。新しいファイルを入れた場合はPCのスタジオを再起動し、新しいQRコードで接続します。</p>
+      <p>「生成」で区分を選びます。人物の表情や向きを変えるならTurbo INT8などのAnimaで「参照画像を選ぶ」から1人の絵を開き、「顔も描き直す」のまま「この人物を使う」を押します。顔の向き・表情・カメラ角度を選び、「特徴を読み取る」で髪や目の色を確認できます。特徴の読み取りと生成のときに参照画像をPCへ送ります。</p>
+      <p>元の顔を残すには「参照中の人物を調整」から「顔を固定」を選び、枠で顔と前髪を囲みます。</p>
+      <p>「日本語から変換」で場面を書き、「変換する」から「プロンプトに反映」を押します。選択式入力や「お気に入り」も使えます。下にスクロールして枚数を決め、生成ボタンを押します。連続生成中はSafariを開いたままにします。</p>
+      <p>候補の「保存」にチェックして<strong>「○枚を保存」</strong>。1枚だけなら「この1枚を保存」から「完成品に保存」を押します。生成時のPNGはすべてPCに残ります。お気に入りはブラウザー・接続アドレス・区分ごとに保存され、PCと自動同期されません。部分修正や制作条件の管理はPCで行います。</p>
+      <h2>完成品をiPhoneで見る</h2>
+      <p>上の<strong>「完成品」</strong>から区分を選びます。PCで以前に保存した完成品も見られます。画像をタップすると原寸を読み込みます。「PNGを保存」で端末にダウンロードできます。写真アプリに入れたいときは画像を長押しして、写真に追加する項目を選びます。</p>
+      <p>新しい絵が見つからないときは「更新」を押します。対象は <code>output/finished/</code> の各区分フォルダ直下にあるPNGです。各ページ12枚で新しい順に表示します。</p>
+      <h2>接続を終える</h2>
+      <p>iPhoneの「切断」か、PCの「iPhone接続」→「iPhone接続を終了」を押します。タブを閉じても接続許可は残ります。接続は最長8時間で終了します。PCの画像スタジオを終了しても接続が切れます。</p>
+    </section>
+    <section id="trouble">
+      <h2>つながらないとき</h2>
+      <ul>
+        <li><strong>PCにボタンがない</strong>　古いスタジオの黒い画面で Ctrl + C を押し、起動し直します。幅の狭い画面ではスマホのアイコンが目印です。</li>
+        <li><strong>自宅のWi-Fiで開けない</strong>　両端末の接続先と、PCで選んだIPv4を確認します。ゲストWi-Fiでは端末間の通信が制限されている場合があります。</li>
+        <li><strong>Tailscaleで開けない</strong>　両端末で同じ個人アカウントに接続しているか、選んだiPhoneのアドレスと一致しているかを確認します。PCで表示された <code>http://</code> から始まるアドレスを使います。PCのTailscaleで受信が遮断されている場合や管理者が通信を許可していない場合は使えません。</li>
+        <li><strong>番号が通らない・別の端末で使いたい</strong>　PCで接続を終了し、新しいQRコードを表示してください。接続番号を5回間違えると待機が終了します。</li>
+      </ul>
+      <details>
+        <summary>Windowsが受信を遮断している場合だけ</summary>
+        <p>自宅のPCで、次の補助ツールを使えます。PCのネットワーク区分は変えません。Windowsのファイアウォール全体を無効にしたり、ルーターでポートを転送したりする必要はありません。</p>
+        <ol>
+          <li>外出先モードはiPhoneのTailscaleで自分の端末のIPv4を確認します。自宅モードは「設定」→「Wi-Fi」→接続中の名前の右のⓘでIPアドレスを確認します。</li>
+          <li>PCでQRコードを表示した状態で、スタジオと同じフォルダにある <code>iPhone通信を一時許可.cmd</code> を右クリックして「管理者として実行」を選びます。</li>
+          <li>iPhoneのIPv4を入力します。受信元、PCのIP、画像用Python、TCP 8192を確認して、許可する場合に <kbd>Y</kbd> と入力します。補助ツールの黒い画面は閉じずに接続します。</li>
+          <li>PCで接続を終了し、補助ツールに「一時許可を解除しました」と出るまで待ちます。強制終了などで規則が残った場合は、補助ツールを再実行してください。前回の規則を解除する選択が出ます。</li>
+        </ol>
+        <p>この補助ツールはWindowsの<a href="https://learn.microsoft.com/ja-jp/powershell/module/netsecurity/new-netfirewallrule" rel="noreferrer">受信規則の追加</a>と<a href="https://learn.microsoft.com/ja-jp/powershell/module/netsecurity/remove-netfirewallrule" rel="noreferrer">解除</a>を使います。別の規則で明示的にブロックされている場合には、許可が効かないことがあります。</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

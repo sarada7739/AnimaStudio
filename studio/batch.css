@@ -1,0 +1,163 @@
+/* 単発と複数枚で同じシード欄を使う。 */
+.seed-settings { display:flex; flex-wrap:wrap; gap:8px 14px; }
+.seed-field { flex:1; min-width:0; }
+#batch-count {
+  display:block;
+  width:85px;
+  height:42px;
+  margin-top:10px;
+  padding:0 10px;
+  background:var(--field);
+  border:1px solid var(--line);
+  border-radius:8px;
+  cursor:pointer;
+}
+#batch-count:enabled:hover { border-color:#696970; }
+#batch-count:disabled { opacity:.65; cursor:default; }
+#batch-hint { width:100%; font-size:12px; color:var(--muted); }
+.seed-settings:has(#seed:invalid) #batch-hint, #batch-error { color:#ffab98; }
+
+/* 候補が多いときは一覧だけを横にスクロールする。 */
+#batch-panel {
+  min-width:0;
+  padding:9px 20px 10px;
+  background:var(--panel);
+  border-top:1px solid var(--line);
+  font-size:12px;
+}
+.batch-heading { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+#batch-status { font-size:13px; margin-right:auto; font-weight:600; }
+.batch-heading button {
+  padding:5px 10px;
+  background:#ff936811;
+  border:1px solid #ff9c7655;
+  color:var(--accent);
+}
+.batch-heading button:enabled:hover { background:#ff936825; }
+.batch-heading button:disabled { color:var(--muted); background:none; border-color:var(--line); }
+#batch-close { border-color:transparent; background:none; color:var(--muted); }
+#batch-close:enabled:hover { color:var(--accent); }
+#batch-error { margin-top:6px; overflow-wrap:anywhere; max-height:4.5em; overflow:auto; }
+#batch-list {
+  display:grid;
+  grid-auto-flow:column dense;
+  grid-auto-columns:94px;
+  grid-template-rows:auto auto;
+  gap:4px 8px;
+  padding:6px 4px;
+  margin:2px -4px 0;
+  overflow-x:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#505055 transparent;
+}
+#batch-list button {
+  position:relative;
+  grid-row:1;
+  display:grid;
+  grid-template-rows:50px auto;
+  gap:2px;
+  justify-content:stretch;
+  align-items:stretch;
+  border:1px solid var(--line);
+  background:var(--field);
+  color:var(--muted);
+  padding:3px;
+}
+#batch-list button:enabled:hover { border-color:#898991; }
+#batch-list button[aria-pressed=true], #batch-list button[data-state=running] {
+  color:var(--accent);
+  border-color:var(--accent);
+  background:#ff936811;
+}
+#batch-list button[data-state=failed] { color:#ffab98; border-color:#ffab9866; }
+#batch-list img { width:100%; height:100%; object-fit:contain; border-radius:3px; }
+#batch-list .batch-state { align-self:center; }
+#batch-list .save-choice {
+  grid-row:2;
+  justify-content:center;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:#232428;
+}
+.save-choice, .save-all {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  cursor:pointer;
+  min-height:30px;
+  color:#d4d6de;
+  white-space:nowrap;
+}
+.save-choice input, .save-all input { margin:0; width:16px; height:16px; accent-color:#91dfbd; cursor:inherit; }
+.save-choice:has(:disabled), .save-all:has(:disabled) { opacity:.5; cursor:default; }
+.save-choice.saved { color:#9ceac9; }
+#batch-list .save-choice:has(:checked), #compare-dialog .save-choice:has(:checked) {
+  background:#8edebd1a;
+  border-color:#8edebd99;
+  color:#9ceac9;
+}
+.save-choice:has(:focus-visible), .save-all:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:1px; }
+.save-bar, .save-actions { display:flex; align-items:center; gap:8px; }
+.save-bar { flex-wrap:wrap; font-size:12px; min-width:0; }
+.save-actions { margin-left:auto; }
+.save-bar select {
+  font-size:13px;
+  min-width:0;
+  border-radius:6px;
+  border:1px solid #46484f;
+  color:var(--ink);
+  background:var(--field);
+  min-height:35px;
+  padding:0 7px;
+}
+.save-message { flex:1 1 150px; color:#9ceac9; overflow-wrap:anywhere; }
+.save-message.problem { color:#ffb296; flex-basis:100%; }
+#batch-save-bar .save-message:empty::after { content:"チェックした画像だけを完成品フォルダへ"; color:var(--muted); }
+.save-bar button.save-checked, #compare-dialog button.save-checked {
+  color:#12251e;
+  background:#8edebd;
+  border:1px solid transparent;
+  min-height:35px;
+  padding:0 14px;
+  min-width:112px;
+  font-size:13px;
+  font-weight:600;
+}
+.save-bar button.save-checked:enabled:hover, #compare-dialog button.save-checked:enabled:hover {
+  background:#aaeed3;
+  border-color:transparent;
+}
+.save-bar button:disabled { opacity:.5; }
+#batch-list .batch-number {
+  position:absolute;
+  left:3px;
+  top:3px;
+  min-width:17px;
+  border-radius:3px;
+  background:#141518d9;
+  color:var(--ink);
+  font-size:11px;
+}
+@container preview (max-width: 690px) {
+  #batch-panel { padding-inline:14px; }
+  #batch-list { grid-auto-columns:82px; }
+  #batch-list button { font-size:11px; }
+  #batch-save-bar .save-message { order:1; flex-basis:100%; }
+  #batch-save-bar .save-message:empty { display:none; }
+}
+@media (max-width:820px) {
+  #batch-count { font-size:16px; }
+  .batch-heading button { min-height:36px; }
+  .save-choice, .save-all { min-height:36px; }
+}
+@media (max-width:460px) {
+  .save-bar,.save-actions { gap:5px; }
+  .save-bar select { padding:0 3px; }
+  .save-bar button.save-checked, #compare-dialog button.save-checked { min-width:92px; padding:0 6px; }
+}
+@media (min-width:821px) and (max-height:760px) {
+  .viewer:has(#batch-panel:not([hidden])) {
+    overflow-y:auto;
+    grid-template-rows:minmax(210px, 1fr) auto;
+  }
+}

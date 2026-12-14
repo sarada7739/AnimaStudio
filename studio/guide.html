@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>はじめての画像スタジオ｜Anima Studio 使い方ガイド</title>
+  <link rel="stylesheet" href="guide/style.css">
+  <script defer src="guide/reader.js"></script>
+</head>
+<body>
+<div class="book">
+<aside>
+  <span class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="currentColor" d="M0 28 13.7 4h5L13 17.2 7 28zm11.3 0 8.8-21.6L32 28h-7.4l-4-8.6L17 28z"/></svg>Anima Studio</span>
+  <h1>はじめての使い方</h1>
+  <nav aria-label="目次">
+    <a href="#first"><span>01</span>まず1枚作る</a>
+    <a href="#finish"><span>02</span>完成品を残す</a>
+    <a href="#write"><span>03</span>人物と場面を決める</a>
+    <a href="#edit"><span>04</span>一部分だけ直す</a>
+    <a href="#again"><span>05</span>保存して再開</a>
+    <a href="#help"><span>06</span>困ったとき</a>
+  </nav>
+  <p class="reader-note">図の黄色い枠が目印です。図を押すと大きく見られます。</p>
+  <button type="button" id="print">ガイドを印刷</button>
+</aside>
+<main>
+<section class="sheet" id="first" aria-labelledby="head-first">
+  <header><span><span class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="currentColor" d="M0 28 13.7 4h5L13 17.2 7 28zm11.3 0 8.8-21.6L32 28h-7.4l-4-8.6L17 28z"/></svg>Anima Studio</span><span class="series">はじめての使い方</span></span><span class="folio">01　/　06</span></header>
+  <div class="title"><span aria-hidden="true">01</span><h2 id="head-first">最初の1枚を作る</h2></div>
+  <p class="intro">まずは見本の文章で試します。英語も設定も、そのままで大丈夫です。</p>
+  <div class="start-point">
+    <h3>画像スタジオを開く</h3>
+    <p>展開先のフォルダを開きます。初回は Setup.cmd を実行し、README.md に沿ってモデルを置きます。</p>
+    <p><strong>「画像スタジオを起動.cmd」をダブルクリック</strong>します。末尾の「.cmd」は隠れていることがあります。黒い画面を開いたまま、ブラウザーが開くのを待ちます。<a href="#help">開かないとき</a></p>
+  </div>
+  <div class="twosteps">
+    <p><b class="pin">1</b><span>右上が<strong>「準備完了」</strong>になるまで待ちます。</span></p>
+    <p><b class="pin">2</b><span>左下の<strong>「画像を生成」</strong>を1回押します。</span></p>
+  </div>
+  <figure><img src="guide/start.jpg" alt="起動直後の画面。右上の準備完了と、左下にあるオレンジ色の画像を生成ボタンを黄色で示しています。"></figure>
+  <div class="result"><h3>絵の下に「この1枚を保存」が出たら、できあがり。</h3>
+    <p>最初に見える絵は見本です。作った絵は、起動ファイルと同じ場所から下の順に開いた先の今日の日付のフォルダーに<strong>自動保存</strong>されます。</p>
+    <div class="copyline"><code>.\output\general</code><button type="button">場所をコピー</button></div>
+  </div>
+  <p class="mini">終わるときは、起動したときの黒い画面をクリックして <kbd>Ctrl</kbd> ＋ <kbd>C</kbd> を押します。</p>
+  <footer><span class="page-title">Anima Studio　 /　 まず1枚作る</span><a href="#finish">完成品を別に保存する　→</a><span class="folio">01　/　06</span></footer>
+</section>
+<section class="sheet" id="finish" aria-labelledby="head-finish">
+  <header><span><span class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="currentColor" d="M0 28 13.7 4h5L13 17.2 7 28zm11.3 0 8.8-21.6L32 28h-7.4l-4-8.6L17 28z"/></svg>Anima Studio</span><span class="series">はじめての使い方</span></span><span class="folio">02　/　06</span></header>
+  <div class="title"><span aria-hidden="true">02</span><h2 id="head-finish">気に入った絵を別に残す</h2></div>
+  <p class="intro">元の絵はすべて自動保存されます。気に入った絵だけを完成品フォルダにも保存できます。</p>
+  <div class="pairrow">
+    <div><h3>まとめて保存したいとき</h3>
+    <p>候補の下の「保存」にチェックを入れます。右の例では2番と4番にチェックを入れたので、<strong>「2枚を保存」</strong>を押せば完了です。</p></div>
+    <figure><img src="guide/accept.jpg" alt="候補2と4の下で、保存にチェックした例。"></figure>
+  </div>
+  <div class="pairrow">
+    <div><h3>1枚だけ保存したいとき</h3>
+    <p>大きく表示している絵の下で<strong>「この1枚を保存」</strong>を押します。</p></div>
+    <figure><img src="guide/finish.jpg" alt="条件を保存の右にある、この1枚を保存ボタン。"></figure>
+  </div>
+  <div class="block"><h3>1枚のときは、大きさを確認して「完成品に保存」</h3>
+    <p>迷ったら「元の大きさ」のままで。大きくしたいときだけ「縦横を2倍」にして、「等倍で見る」で顔や線を確認します。まとめて保存する場合は、候補の下で「原寸」か「縦横2倍」を選べます。</p>
+    <figure><img src="guide/export.jpg" alt="1枚の保存画面の下にある完成品に保存ボタン。"></figure>
+  </div>
+  <div class="result"><h3>「保存しました」と出たら完了</h3>
+    <p>下の場所に、完成品だけが集まります。元の絵も残ります。</p>
+    <div class="copyline"><code>.\output\finished\general</code><button type="button">場所をコピー</button></div>
+  </div>
+  <div class="hint"><h3>どれを押せばいい？</h3>
+    <dl>
+      <dt>今の絵を見返したい</dt><dd>そのままでOK。作った絵はすべて自動保存されます。</dd>
+      <dt>試作も手元にコピーしたい</dt><dd>絵の下の右端にある下向きの矢印を押します。</dd>
+      <dt>文章を繰り返し使いたい</dt><dd>入力欄の上の「お気に入り」で名前を付けて保存します。</dd>
+      <dt>同じ設定でまた作りたい</dt><dd>閉じる前に<a href="#again">「条件を保存」</a>を使います。</dd>
+    </dl>
+  </div>
+  <footer><span class="page-title">Anima Studio　 /　 完成品を残す</span><a href="#write">同じ人物で別の場面を描く　→</a><span class="folio">02　/　06</span></footer>
+</section>
+<section class="sheet" id="write" aria-labelledby="head-write">
+  <header><span><span class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="currentColor" d="M0 28 13.7 4h5L13 17.2 7 28zm11.3 0 8.8-21.6L32 28h-7.4l-4-8.6L17 28z"/></svg>Anima Studio</span><span class="series">はじめての使い方</span></span><span class="folio">03　/　06</span></header>
+  <div class="title"><span aria-hidden="true">03</span><h2 id="head-write">同じ人物で別の場面を描く</h2></div>
+  <p class="intro">このページの機能は Extras.cmd で追加できます。詳細は README.md を参照してください。</p>
+  <div class="pairrow words">
+    <div><h3><b class="num">1</b>人物を選んで表情を変える</h3>
+      <p>見本なら<strong>「プレビューを使う」</strong>を押します。手元の絵は「参照画像を選ぶ」か、コピーして <kbd>Ctrl</kbd> ＋ <kbd>V</kbd> で貼ります。人物が1人の絵が向いています。</p>
+      <p><strong>「顔も描き直す」</strong>を選びます。SDXL系では顔と髪に枠を合わせてから「この人物を使う」を押します。向きは「横顔」、表情は「微笑み」、角度は「目の高さ」にしてみましょう。</p>
+      <p>「特徴を読み取る」で髪や目の色を確認し、違うところは英語で直します。服を変えるので「服装の特徴も引き継ぐ」はオフにします。</p></div>
+    <figure><img src="guide/words.jpg" alt="人物の設定で横顔、微笑み、目の高さを選んだ例。読み取った特徴と選択内容が本文の前に入ります。"></figure>
+  </div>
+  <div class="pairrow builder">
+    <div>
+      <h3><b class="num">2</b>日本語で場面を書く</h3>
+      <p>プロンプト欄の<strong>「日本語から変換」</strong>を押し、「描きたい場面」に次の例文を入れます。</p>
+      <div class="copyline"><code lang="ja">窓辺のカフェで、青いセーターの女性が本を読む。午後の柔らかな光。</code><button type="button">例文をコピー</button></div>
+      <p>「変換する」を押すと、PC内で英語に変換します。服や背景を選んで組み立てるなら「選択で作成」も使えます。</p>
+      <h3><b class="num">3</b>英語を確認して生成する</h3>
+      <p><strong>「プロンプトに反映」</strong>で本文を置き換え、人物の設定が本文の前に入ることを確認して「画像を生成」を押します。別の人物を描くときは参照を「解除」します。</p>
+    </div>
+    <figure><img src="guide/draft.jpg" alt="カフェで本を読む場面の日本語と英語の例。「変換する」と「プロンプトに反映」を黄色で示しています。"></figure>
+  </div>
+  <div class="pairrow batch">
+    <div><h3>4枚の候補から選ぶには</h3>
+      <p>「生成枚数」を<strong>4枚</strong>にし、シード値は空欄にします。生成後に「候補を比較」を押し、残す絵の「保存」にチェックして<strong>「○枚を保存」</strong>を押します。</p></div>
+    <figure><img src="guide/batch.jpg" alt="候補一覧。右上に候補を比較、右下に2枚を保存のボタンがあります。"></figure>
+  </div>
+  <p class="mini">元の顔を残すには「参照中の人物を調整」から「顔を固定」を選び、枠で顔と前髪を囲みます。</p>
+  <footer><span class="page-title">Anima Studio　 /　 人物と場面を決める</span><a href="#edit">気になる部分だけ直す　→</a><span class="folio">03　/　06</span></footer>
+</section>
+<section class="sheet" id="edit" aria-labelledby="head-edit">
+  <header><span><span class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="currentColor" d="M0 28 13.7 4h5L13 17.2 7 28zm11.3 0 8.8-21.6L32 28h-7.4l-4-8.6L17 28z"/></svg>Anima Studio</span><span class="series">はじめての使い方</span></span><span class="folio">04　/　06</span></header>
+  <div class="title"><span aria-hidden="true">04</span><h2 id="head-edit">気になる部分だけ直す</h2></div>
+  <p class="intro">赤いスカーフに、小さな金の星を付けてみましょう。</p>
+  <div class="edit-pair">
+    <figure><img src="guide/before.jpg" alt="修正前の赤いスカーフのアップ。"><figcaption>修正前</figcaption></figure>
+    <span aria-hidden="true">→</span>
+    <figure><img src="guide/after.jpg" alt="同じスカーフに金色の星を足した実例。"><figcaption>修正後</figcaption></figure>
+  </div>
+  <div class="block"><h3><b class="num">1</b>絵の下の「部分修正」を押す</h3>
+    <p>「ブラシ」で星を付けたい場所を少しだけ塗ります。間違えたら「消しゴム」で消せます。</p>
+  </div>
+  <figure class="edit-screen"><img src="guide/paint.jpg" alt="部分修正画面。ブラシでスカーフの中央を丸く塗り、右の修正用プロンプトに入力して下の修正するを押します。"></figure>
+  <div class="block"><h3><b class="num">2</b>「修正用プロンプト」に仕上がりを書く</h3>
+    <p>欄の中を消して、この例文を貼り付けます。修正強度は最初の <strong>0.65</strong> のままにします。</p>
+    <div class="copyline"><code lang="en">Anime illustration, a small golden star embroidered on a red scarf, crisp cel shading.</code><button type="button">例文をコピー</button></div>
+  </div>
+  <div class="block"><h3><b class="num">3</b>「修正する」を押す</h3>
+    <p>元の絵は残ります。「前回を見る」→「今回に戻る」で見比べられます。「強度を比較」を押すと、修正の強さを変えた3枚から選べます。</p>
+  </div>
+  <p class="mini"><strong>コツ</strong>　赤は直す範囲、水色の「保護」は変えたくない範囲です。前に保存した絵は「PNGを開く」から直せます。</p>
+  <footer><span class="page-title">Anima Studio　 /　 一部分だけ直す</span><a href="#again">続きを作れるようにする　→</a><span class="folio">04　/　06</span></footer>
+</section>
+<section class="sheet" id="again" aria-labelledby="head-again">
+  <header><span><span class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="currentColor" d="M0 28 13.7 4h5L13 17.2 7 28zm11.3 0 8.8-21.6L32 28h-7.4l-4-8.6L17 28z"/></svg>Anima Studio</span><span class="series">はじめての使い方</span></span><span class="folio">05　/　06</span></header>
+  <div class="title"><span aria-hidden="true">05</span><h2 id="head-again">明日も同じ設定から始める</h2></div>
+  <p class="intro">絵と一緒に、何を描くように頼んだかも残しておくと便利です。</p>
+  <div class="result"><h3>同じ絵を見るだけなら、画像を開けばOK。</h3>
+    <p>一般向けの絵は、同じブラウザーで「作品一覧」→ 絵を選ぶ →「プレビューで開く」。設定も使いたいときだけ、次の手順を使います。</p>
+  </div>
+  <div class="pairrow restart">
+    <div>
+      <span class="label">今日・画面を閉じる前</span>
+      <h3>絵の下の「条件を保存」</h3>
+      <p>人物設定を含む文章も残すときは<strong>「プロンプト本文も含める」</strong>にチェックし、「本文を含めて保存」を押します。初期値は毎回オフです。</p>
+      <p>参照画像はチェックにかかわらず、画像全体が <code>reference.png</code> に残ります。保存したフォルダーの日時を覚えておきましょう。</p>
+    </div>
+    <figure><img src="guide/save.jpg" alt="本文も含めるにチェックした状態。下のボタンが本文を含めて保存に変わります。"></figure>
+  </div>
+  <div class="pairrow restart">
+    <div>
+      <span class="label">次回・同じ区分で開く</span>
+      <h3>入力欄の上の「条件を開く」</h3>
+      <ol>
+        <li><strong>「JSONを選ぶ」</strong>を押します。</li>
+        <li>下の場所から、保存した日時のフォルダーを開き、<code>conditions.json</code> を選びます。</li>
+        <li><strong>「条件を照合」</strong>を押して、確認が終わるまで待ちます。</li>
+        <li>下の復元ボタンを押します。文章が空欄なら入力し直し、「画像を生成」を押します。</li>
+      </ol>
+    </div>
+    <figure><img src="guide/load.jpg" alt="現在の設定と保存した設定を比べ、本文と生成条件を復元を押す例。"></figure>
+  </div>
+  <div class="copyline"><code>.\output\conditions\general</code><button type="button">場所をコピー</button></div>
+  <p class="mini">部分修正を保存した場合は「原画とマスクを表示して修正を再開」を押します。元の絵と塗った範囲が必要なので、保存したフォルダーはそのまま残してください。</p>
+  <footer><span class="page-title">Anima Studio　 /　 保存して再開</span><a href="#help">困ったときの対処を見る　→</a><span class="folio">05　/　06</span></footer>
+</section>
+<section class="sheet" id="help" aria-labelledby="head-help">
+  <header><span><span class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="currentColor" d="M0 28 13.7 4h5L13 17.2 7 28zm11.3 0 8.8-21.6L32 28h-7.4l-4-8.6L17 28z"/></svg>Anima Studio</span><span class="series">はじめての使い方</span></span><span class="folio">06　/　06</span></header>
+  <div class="title"><span aria-hidden="true">06</span><h2 id="head-help">困ったときは、ここを確認</h2></div>
+  <p class="intro">当てはまるところだけ読んでください。</p>
+  <dl class="faq">
+    <dt>iPhoneから使いたい</dt>
+    <dd>PCの「iPhone接続」で「自宅のWi-Fi」か「外出先 · Tailscale」を選び、QRコードを読み取ります。外出時は両端末のTailscaleをオンにします。詳しくは「iPhone接続の手順.html」へ。</dd>
+    <dt>黒い画面だけ出て、スタジオが開かない</dt>
+    <dd>黒い画面に「準備できました」と出るまで待ち、ブラウザーで <a href="http://127.0.0.1:8191/" target="_blank" rel="noopener noreferrer">http://127.0.0.1:8191/</a> を開きます。すでに起動中なら同じアドレスで開けます。</dd>
+    <dt>「画像を生成」が見つからない、押せない</dt>
+    <dd>左の設定欄を下までスクロールします。画面が狭いと設定欄は絵の下です。右上の「準備完了」と、入力欄に文章があるかを確認します。一般向けで空欄なら「例文を使う」を押します。</dd>
+    <dt>絵の雰囲気を変えたい</dt>
+    <dd>「モデル一覧」で見本を選ぶと推奨設定に切り替わります。「LoRA」で画風などを「追加」し、強度を調整します。同じ設定で違う絵を試すには「シード値」を空欄にします。</dd>
+    <dt>完成品に保存するには、星を付ける？</dt>
+    <dd>星は不要です。候補の「保存」にチェックを入れて「○枚を保存」を押すか、プレビューから「この1枚を保存」を押します。起動直後の見本には保存ボタンが出ません。</dd>
+    <dt>待機中のまま進まない、接続が切れた</dt>
+    <dd>動画の処理中は自動で待ちます。「今すぐ再確認」か「待機を取り消す」を押せます。接続が切れたら、作り直す前に<a href="#first">自動保存先</a>に絵があるか確認してください。</dd>
+  </dl>
+  <div class="separate">
+    <h3>区分を切り替えるとき</h3>
+    <p>年齢制限のある区分は架空の成人のイラスト専用です。選択欄で場面を組み立てられます。区分や品質のタグ、手元の指示を自動で加えたくないときは<strong>「本文だけを送る」</strong>にチェックします。</p>
+    <p>区分ごとに保存先が分かれています。印は区分を変えたり、ページを読み込み直したりすると消えます。必要な書き出しと条件保存を先に済ませます。</p>
+  </div>
+  <div class="result"><h3>終わるときは、黒い画面で <kbd>Ctrl</kbd> ＋ <kbd>C</kbd></h3>
+    <p>作業が終わったら起動時の黒い画面をクリックし、キーを押します。ブラウザーを閉じるだけだと画像を作るプログラムは動き続けます。</p>
+  </div>
+  <footer><span class="page-title">Anima Studio　 /　 困ったとき</span><a href="#first">最初のページに戻る　↑</a><span class="folio">06　/　06</span></footer>
+</section>
+</main>
+</div>
+<dialog id="lightbox" aria-label="操作画面の拡大図">
+  <div><button type="button" id="zoom" aria-pressed="false">原寸で見る</button><button type="button" id="dismiss" autofocus>閉じる　×</button></div>
+  <div class="pan" tabindex="0"><img alt="" id="big"></div>
+  <p></p>
+</dialog>
+<div id="notice" role="status"></div>
+</body>
+</html>

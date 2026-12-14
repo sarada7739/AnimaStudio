@@ -1,0 +1,61 @@
+body:has(#recipe-dialog[open]) { overflow:hidden; }
+#recipe-open svg { width:16px; height:16px; }
+@container preview (max-width:470px) {
+  .edit-tools:has(#recipe-open:not([hidden])) { flex-wrap:wrap; gap:3px; }
+  .edit-tools:has(#recipe-open:not([hidden])) svg { display:none; }
+}
+#recipe-dialog {
+  width:min(470px, 94vw);
+  max-width:100vw;
+  max-height:94dvh;
+  padding:0;
+  border:1px solid #46484f;
+  border-radius:14px;
+  background:var(--panel);
+  color:var(--ink);
+  font-size:13px;
+  overscroll-behavior:contain;
+}
+#recipe-dialog::backdrop { background:#06070bcc; }
+#recipe-dialog header { padding:10px 16px 10px 22px; border-bottom:1px solid var(--line); }
+#recipe-dialog h2 { font-size:17px; margin:0; }
+#recipe-close { width:36px; height:36px; font-size:22px; }
+#recipe-close:enabled:hover { background:#37383d; }
+.recipe-body { padding:18px 22px 22px; }
+#recipe-mode { color:var(--accent); font-size:12px; }
+#recipe-values {
+  background:var(--field);
+  border-radius:9px;
+  padding:12px 14px;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  gap:6px 14px;
+  margin:12px 0;
+}
+#recipe-values dt, #recipe-note, #recipe-warning { color:#b9bbc5; }
+#recipe-values dd { margin:0; overflow-wrap:anywhere; }
+#recipe-note, #recipe-warning, #recipe-error, #recipe-success {
+  font-size:12px;
+  line-height:1.75;
+  overflow-wrap:anywhere;
+}
+#recipe-consent { display:flex; align-items:center; gap:9px; padding:14px 0 5px; cursor:pointer; }
+#recipe-prompt { width:17px; height:17px; margin:0; accent-color:var(--accent); }
+#recipe-consent:has(:checked) { color:var(--accent); }
+#recipe-error { margin-top:12px; color:#ffb19b; }
+#recipe-success { margin-top:16px; background:var(--field); color:#92dfba; padding:12px; border-radius:8px; }
+#recipe-success code { display:block; color:var(--ink); margin-top:5px; user-select:all; }
+#recipe-submit {
+  width:100%;
+  margin-top:16px;
+  min-height:42px;
+  background:var(--accent);
+  color:#30170d;
+  font-weight:600;
+}
+#recipe-submit:enabled:hover { background:#ffb18e; }
+#recipe-dialog button:disabled { opacity:.55; }
+@media (max-width:480px) {
+  #recipe-dialog header { padding:8px 12px 8px 16px; }
+  .recipe-body { padding:14px 16px 16px; }
+}

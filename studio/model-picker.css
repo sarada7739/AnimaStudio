@@ -1,0 +1,112 @@
+/* 長いファイル名でもモデル選択と接続状態を同時に確認できるようにする。 */
+.engine, .model { min-width:0; }
+.model { gap:7px; }
+.model, #model-settings .hand-select { overflow:clip; overflow-clip-margin:5px; }
+#model { min-width:0; width:clamp(180px,22vw,330px); text-overflow:ellipsis; }
+#status, #model-open { flex:none; white-space:nowrap; }
+#model-open { gap:5px; min-height:36px; padding:0 8px; color:var(--accent); }
+#model-open:enabled:hover { background:#ff936818; }
+#model-open:disabled { color:var(--muted); }
+#model-open svg { width:17px; }
+#kind, #paint-settings { overflow-wrap:anywhere; }
+@media (min-width:561px) and (max-width:790px) {
+  .engine { gap:10px; }
+  #model-open span { display:none; }
+}
+@media (max-width:560px) {
+  .masthead { grid-template-columns:minmax(0,1fr) auto; }
+  #model-open { min-height:40px; padding:0 5px; }
+}
+@media (max-width:370px) {
+  .mobile #model-open span { display:none; }
+  .mobile #model-open { width:34px; }
+}
+
+/* 一覧にいる間だけ作例を読み込む。画像なしのモデルは系統名で表示する。 */
+#model-dialog { width:min(800px,94vw); overflow:hidden; }
+#model-dialog[open] { display:grid; grid-template-rows:auto minmax(0,1fr); }
+#model-dialog .extra-body { min-height:0; grid-template: auto auto minmax(0,1fr) auto / minmax(0,1fr); }
+#model-dialog .row { gap:10px; }
+#model-search {
+  flex:1; padding:9px 12px; min-width:0;
+  border:1px solid var(--line); border-radius:8px; background:var(--field);
+}
+#model-search:focus { outline:none; border-color:var(--accent); }
+#model-count { color:var(--muted); font-size:12px; }
+#model-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:12px;
+  overflow-y:auto; overscroll-behavior:contain; padding:4px; scrollbar-width:thin;
+  align-content:start; min-height:0;
+}
+#model-grid button {
+  display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:4px;
+  padding:7px 7px 11px; text-align:left; border:1px solid var(--line);
+  background:var(--field); border-radius:10px; overflow-wrap:anywhere;
+}
+#model-grid button:hover { border-color:var(--muted); }
+#model-grid button[aria-pressed=true] { color:var(--accent); border-color:currentColor; background:#ff936813; }
+#model-grid small { font-size:11px; color:var(--muted); margin:4px 3px 0; }
+#model-grid small span { white-space:nowrap; }
+#model-grid strong { margin-inline:3px; line-height:1.35; }
+.model-cover {
+  position:relative; display:grid; place-items:center; aspect-ratio:5/4;
+  background:linear-gradient(150deg,#383940,#24252c); color:#d3d4dc;
+  border-radius:6px; font-weight:600; font-size:16px;
+}
+.model-cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:inherit; }
+#model-grid [aria-pressed=true] .model-cover::before {
+  content:"選択中"; position:absolute; top:6px; left:6px; z-index:1;
+  font-size:11px; background:var(--accent); color:#30170d; padding:3px 7px; border-radius:5px;
+}
+@media (max-width:480px) {
+  #model-search { font-size:16px; }
+  #model-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  #model-grid strong { font-size:12px; }
+}
+@media (max-height:460px) {
+  #model-dialog .extra-body > p { display:none; }
+  #model-dialog .extra-body { grid-template-rows:auto minmax(0,1fr); }
+}
+
+/* モデルによって推奨値の個数と名称が変わる。 */
+#model-settings { margin-top:calc(var(--gap) * -.55); }
+#model-settings .row { gap:12px; }
+#model-settings label { min-width:5.15em; }
+#lora-select, #lora-list input[type=number] {
+  min-width:0; background:var(--field); border:1px solid var(--line); border-radius:8px;
+  height:36px; padding:0 9px; font-size:13px; text-overflow:ellipsis;
+}
+#lora-select { width:100%; appearance:none; cursor:pointer; padding:0 32px 0 12px; color:var(--ink); }
+#lora-add {
+  padding:0 12px; font-size:13px; min-height:36px; color:var(--accent);
+  border:1px solid #ff9c7655; border-radius:8px; background:#ff936815;
+}
+#lora-add:enabled:hover { background:#ff93682b; }
+#lora-select:disabled, #lora-add:disabled { opacity:.65; cursor:default; }
+#lora-list > div {
+  display:grid; grid-template-columns:minmax(0,1fr) 76px; gap:3px 10px; align-items:center;
+  border-top:1px solid var(--line); padding-top:5px; margin-top:10px;
+}
+#lora-list span { overflow-wrap:anywhere; font-size:13px; }
+#lora-list button { justify-self:end; width:34px; height:32px; font-size:20px; color:var(--muted); }
+#lora-list button:hover { background:#ff936815; color:var(--accent); }
+#lora-list input[type=range] { width:100%; height:32px; margin:0; accent-color:var(--accent); cursor:pointer; }
+#lora-list input[type=number]:invalid { border-color:#ffad99; }
+.lora-warning { display:none; grid-column:1/-1; font-size:12px; color:#ffad99; }
+#lora-list input:invalid + .lora-warning { display:block; }
+#lora-note { margin-top:6px; color:#e7b398; font-size:12px; }
+.steps legend { flex-wrap:wrap; gap:3px 6px; max-width:100%; }
+/* WebKitで端末の向きが変わっても、変更前のlegendの横幅を残さない。 */
+.mobile .steps legend { width:min(718px,calc(100vw - 32px)); }
+.steps.pair { grid-template-columns:repeat(2,1fr); }
+.steps.fixed:has(#four-note[hidden]) { grid-template-columns:1fr; }
+#model-profile { font-size:11px; font-weight:400; color:var(--muted); letter-spacing:normal; }
+.quality small { overflow-wrap:anywhere; }
+.quality input, .quality span { flex:none; }
+@media (min-width:821px) {
+  #editor:has(#model-settings:not([hidden])) { gap:clamp(14px,2.1dvh,26px); }
+}
+@media (max-width:820px) {
+  #lora-select, #lora-add, #lora-list input[type=number] { height:40px; font-size:16px; }
+  #lora-list button { height:40px; width:40px; }
+}

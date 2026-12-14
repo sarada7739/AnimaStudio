@@ -1,0 +1,96 @@
+/* 生成・比較・完成品の保存はPCと同じ操作を使い、スマホでは入力を先に置く。 */
+body.mobile { padding-bottom:env(safe-area-inset-bottom); -webkit-text-size-adjust:100%; }
+.mobile.locked > :not(#mobile-login):not(.symbols),
+.mobile:not(.locked) #mobile-login,
+.mobile.album-view > .masthead,.mobile.album-view > main,
+.mobile .brand, .mobile #open-png, .mobile #inpaint, .mobile #recipe-open, .mobile #restore-open,
+.mobile #work-panel, .mobile #adult-panel { display:none; }
+.phone-logo { display:flex; align-items:center; gap:10px; font-size:20px; font-weight:650; letter-spacing:-.5px; }
+#mobile-login {
+  max-width:430px;
+  min-height:90dvh;
+  display:flex;
+  margin:auto;
+  align-items:stretch;
+  justify-content:center;
+  flex-direction:column;
+  gap:20px;
+  padding:24px;
+}
+#mobile-login svg { width:32px; height:32px; color:var(--accent); }
+#pair-form { display:grid; gap:14px; color:#c5c6ce; }
+#login-title { margin:0; color:var(--ink); font-size:26px; }
+#pair-code {
+  font-size:26px;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:5px;
+  height:56px;
+  background:var(--panel);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:9px;
+  text-align:center;
+}
+#pair-submit { min-height:48px; font-size:16px; }
+#pair-message { color:var(--accent); }
+#pair-message:empty { display:none; }
+#mobile-nav { position:sticky; top:0; z-index:4; display:flex; align-items:center; gap:4px; border-bottom:1px solid var(--line);
+  background:var(--panel); padding:calc(8px + env(safe-area-inset-top)) 14px 8px; }
+#mobile-nav .phone-logo { margin-right:auto; color:var(--accent); }
+#mobile-nav button, #album button, .album-pages a { min-height:42px; padding:0 14px; font-weight:600; color:#cacbd3; }
+#mobile-nav button[aria-pressed=true], #album-filters [aria-pressed=true] { background:#ff936818; color:var(--accent); }
+#mobile-nav #mobile-leave { color:var(--muted); margin-left:auto; font-size:12px; padding:0 4px; }
+.mobile .masthead { display:flex; height:auto; padding:10px 16px; }
+.mobile .engine { display:flex; width:100%; justify-content:space-between; gap:12px; }
+.mobile #model { font-size:15px; min-width:0; max-width:49vw; height:42px; }
+.mobile main { display:flex; flex-direction:column; }
+.mobile #editor { padding:16px; gap:18px; height:auto; overflow:visible; border:0; }
+.mobile #editor .writing { min-height:226px; }
+.mobile #editor textarea,.mobile #editor select,.mobile #editor #seed { font-size:16px; }
+.mobile #editor .modes label { min-height:40px; }
+.mobile .viewer { height:auto; display:grid; grid-template-rows:min(85vw,49dvh) auto; }
+.mobile .viewer:has(#empty:not([hidden])):has(#batch-panel[hidden]) { display:none; }
+.mobile #picture { inset:10px; }
+.mobile .actions { position:sticky; bottom:0; z-index:2; background:var(--panel);
+  margin:-6px -16px -16px; padding:10px 16px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); }
+.mobile #generate { height:50px; }
+.mobile #editor input,.mobile #editor select,.mobile #editor textarea { scroll-margin-block:90px; }
+.mobile #editor .prompt-actions { gap:5px 12px; }
+.mobile #finish-open, .mobile .save-bar button.save-checked { min-height:41px; }
+.mobile #phone-dialog { display:none; }
+#album { max-width:1060px; margin:auto; padding:16px 12px; }
+.album-top,.album-meta,#album-filters,.album-pages { display:flex; align-items:center; gap:6px; }
+.album-top,.album-meta { justify-content:space-between; }
+#album-filters { padding:3px; background:var(--panel); border-radius:9px; }
+#album-filters small { font-size:10px; }
+.album-meta { margin:20px 2px 10px; }
+.album-meta span, #album-note, #photo-status { font-size:12px; color:var(--muted); }
+#album-note { padding:32px 10px; line-height:1.9; }
+#album-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+#album-grid button { padding:0; aspect-ratio:1; overflow:hidden; background:#222328; }
+#album-grid img { width:100%; height:100%; object-fit:cover; }
+.album-pages { justify-content:center; margin:14px auto; gap:16px; }
+.album-pages button, .album-pages a { display:grid; place-items:center; background:#27292e; border-radius:7px;
+  padding:0 16px; min-height:44px; text-decoration:none; }
+.album-pages button:disabled { opacity:.4; }
+.album-pages #album-download { color:#17291d; background:#91dfbd; }
+.mobile:has(#album-detail[open]) { overflow:hidden; }
+#album-detail { width:100vw; max-width:100vw; height:100dvh; max-height:100dvh; background:#0e0e11; padding:0; margin:0; border:0; }
+#album-detail[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+#album-detail header { padding:calc(5px + env(safe-area-inset-top)) 10px 5px 16px; }
+#album-close { font-size:28px; width:44px; height:44px; }
+#album-stage { min-height:0; display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr); place-items:center; }
+#album-stage img { width:100%; height:100%; object-fit:contain; -webkit-touch-callout:default; }
+#album-detail footer { text-align:center; padding-bottom:calc(12px + env(safe-area-inset-bottom)); }
+@media (min-width:640px) {
+  #album-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+  .mobile main { max-width:750px; margin:auto; }
+}
+@media (max-width:370px) {
+  #mobile-nav, .mobile .masthead { padding-inline:9px; }
+  #mobile-nav button,#album button:not(#album-grid button),.album-pages a { padding-inline:9px; gap:4px; }
+  .mobile .model { gap:6px; font-size:12px; }
+  .mobile #model { font-size:13px; }
+  .mobile .engine { gap:6px; }
+  .album-pages { gap:10px; }
+}

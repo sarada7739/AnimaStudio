@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Anima Studio</title>
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/gpu-wait.css">
+  <script defer src="/gpu-wait.js"></script>
+  <link rel="stylesheet" href="/inpaint.css">
+  <link rel="stylesheet" href="/work.css">
+  <link rel="stylesheet" href="/works.css">
+  <link rel="stylesheet" href="/conditions.css">
+  <link rel="stylesheet" href="/restore.css">
+  <link rel="stylesheet" href="/batch.css">
+  <link rel="stylesheet" href="/review.css">
+  <link rel="stylesheet" href="/compare.css">
+  <link rel="stylesheet" href="/adult.css">
+  <link rel="stylesheet" href="/extras.css">
+  <link rel="stylesheet" href="/favorites.css">
+  <link rel="stylesheet" href="/phone-control.css">
+  <link rel="stylesheet" href="/model-picker.css">
+  <link rel="stylesheet" href="/reference.css">
+  <script defer src="/vendor/animeface.js"></script>
+  <script defer src="/detect.js"></script>
+  <script defer src="/reference.js"></script>
+  <script defer src="/phone-control.js"></script>
+  <script defer src="/favorites.js"></script>
+  <script defer src="/assist.js"></script>
+  <script defer src="/finish.js"></script>
+  <script defer src="/conditions.js"></script>
+  <script defer src="/restore.js"></script>
+  <script defer src="/image-session.js"></script>
+  <script defer src="/mask-tools.js"></script>
+  <script defer src="/inpaint.js"></script>
+  <script defer src="/work-meter.js"></script>
+  <script defer src="/library.js"></script>
+  <script defer src="/works-panel.js"></script>
+  <script defer src="/work-panel.js"></script>
+  <script defer src="/review.js"></script>
+  <script defer src="/batch.js"></script>
+  <script defer src="/compare.js"></script>
+  <script defer src="/adult-panel.js"></script>
+  <script defer src="/model-picker.js"></script>
+  <script defer src="/studio.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="landscape" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+      <circle cx="8.5" cy="9.5" r="1.5"/>
+      <path d="m4 18 4-4 3 3 5-6 5 6"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="m12 2.8 3 6 6.6 1-4.8 4.7 1.1 6.6-5.9-3.2-5.9 3.2 1.1-6.6-4.8-4.7 6.6-1Z"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 24 24">
+      <path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+    </symbol>
+    <symbol id="icon-reuse" viewBox="0 0 24 24">
+      <path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/>
+    </symbol>
+    <symbol id="dice" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="4"/>
+      <path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" stroke-width="3"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 24 24">
+      <path d="M10 4c1 6 2 8 8 9-6 1-7 3-8 9-1-6-2-8-8-9 6-1 7-3 8-9ZM19 2v6m-3-3h6"/>
+    </symbol>
+    <symbol id="time" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+    </symbol>
+    <symbol id="icon-brush" viewBox="0 0 24 24">
+      <path d="m8 13 10-10a2 2 0 0 1 3 3L11 16m-3-3c-5-1-3 6-6 7 5 2 10 0 9-4z"/>
+    </symbol>
+    <symbol id="icon-eraser" viewBox="0 0 24 24">
+      <path d="m3 14 10-10a2 2 0 0 1 3 0l5 5-11 11H7l-4-4a1.5 1.5 0 0 1 0-2ZM8 9l7 7m-5 4h11"/>
+    </symbol>
+    <symbol id="icon-pan" viewBox="0 0 24 24">
+      <path d="M2 12h20M12 2v20M5 9l-3 3 3 3m14-6 3 3-3 3M9 5l3-3 3 3m-6 14 3 3 3-3"/>
+    </symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24">
+      <path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/>
+    </symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M14 3l7 7-3 1-4 4v4l-9-9h4l4-4zM9.5 14.5 3 21"/>
+    </symbol>
+    <symbol id="icon-folder" viewBox="0 0 24 24">
+      <path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v2M3 19l3-8h16l-3 8z"/>
+    </symbol>
+    <defs>
+      <!-- 黒白マスクの赤チャンネルをそのまま表示用の不透明度に使う。 -->
+      <filter id="mask-color" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0 0 0 0 1   0 0 0 0 .29   0 0 0 0 .15   .56 0 0 0 0"/>
+      </filter>
+    </defs>
+  </svg>
+  <!-- mobile-view -->
+  <header class="masthead">
+    <div class="brand">
+      <h1>
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="currentColor" d="M0 28 13.7 4h5L13 17.2 7 28zm11.3 0 8.8-21.6L32 28h-7.4l-4-8.6L17 28z"/>
+        </svg>
+        Anima Studio
+      </h1>
+      <a class="guide-link" href="/guide.html" target="_blank" rel="noopener noreferrer" aria-label="使い方を別のタブで開く">使い方</a>
+      <button id="phone-open" type="button" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+        <span>iPhone接続</span>
+      </button>
+    </div>
+    <div class="engine">
+      <div class="model">
+        <span id="model-caption">モデル</span>
+        <button id="model-open" type="button" aria-label="モデル一覧" title="サムネイルからモデルを選ぶ" aria-haspopup="dialog" disabled hidden>
+          <svg aria-hidden="true"><use href="#icon-grid"/></svg><span>モデル一覧</span>
+        </button>
+        <select id="model" name="model" form="editor" aria-label="モデル" disabled>
+          <option value="turbo">Turbo v1.2b BF16</option>
+          <option value="int8" selected>Turbo v1.2b INT8</option>
+          <option value="aesthetic" disabled>Aesthetic v1.1</option>
+          <option value="four" disabled>4Step v5 INT8・試作</option>
+        </select>
+      </div>
+      <span id="status" role="status">接続を確認中</span>
+    </div>
+  </header>
+  <main>
+    <form id="editor" autocomplete="off">
+      <fieldset class="modes" aria-label="生成区分">
+        <label><input type="radio" name="mode" value="general" checked>一般向け</label>
+        <label><input type="radio" name="mode" value="adult">成人向け <small>18+</small></label>
+      </fieldset>
+      <p id="notice" hidden>架空の成人のイラスト専用です。未成年や実在人物の性的描写は禁止です。画像の年齢や内容は自動判定されません。</p>
+      <section class="writing">
+        <div id="reference-panel"></div>
+        <div class="row prompt-actions">
+          <label for="prompt">プロンプト</label>
+          <button id="favorites-open" type="button" class="text-button favorite-trigger" aria-haspopup="dialog">
+            <svg aria-hidden="true"><use href="#icon-star"/></svg>お気に入り
+          </button>
+          <button id="restore-open" type="button" class="text-button" aria-haspopup="dialog" disabled>条件を開く</button>
+          <button id="example" type="button" class="text-button">例文を使う</button>
+        </div>
+        <div class="entry">
+          <textarea id="prompt" name="prompt" required maxlength="2000" spellcheck="false"
+            placeholder="描きたい場面や人物、構図、光の様子などを入力"></textarea>
+          <div class="row">
+            <span id="count">0 / 2000</span>
+            <button id="translate-open" type="button" class="text-button" aria-haspopup="dialog">日本語から変換</button>
+            <button id="draft-open" type="button" class="text-button" aria-haspopup="dialog">選択で作成</button>
+            <button id="clear" type="button" class="text-button">クリア</button>
+          </div>
+        </div>
+        <p id="prompt-length" role="alert" hidden></p>
+        <label class="quality raw-option">
+          <input id="raw-prompt" type="checkbox" aria-describedby="raw-note">
+          <span>本文だけを送る</span>
+          <small id="raw-note">区分・品質・手元の追加なし</small>
+        </label>
+        <label class="quality">
+          <input id="quality-tags" type="checkbox" name="quality_tags">
+          <span>品質タグ</span>
+          <small id="quality-labels" lang="en">masterpiece, best quality</small>
+        </label>
+      </section>
+      <section id="hand-settings" hidden>
+        <div class="row">
+          <label for="hand-guide">手元の指定</label>
+          <div class="hand-select">
+            <select id="hand-guide" name="hand_guide" aria-describedby="hand-description">
+              <option value="none" selected>指定なし</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <p id="hand-description" aria-live="polite" hidden></p>
+          <button id="hand-example" class="text-button" type="button" hidden>この例文を使う</button>
+        </div>
+      </section>
+      <section id="model-settings" aria-label="モデルの設定" hidden>
+        <div class="row">
+          <label for="lora-select">LoRA</label>
+          <div class="hand-select">
+            <select id="lora-select" aria-label="追加するLoRA"></select>
+          </div>
+          <button type="button" id="lora-add">追加</button>
+        </div>
+        <div id="lora-list"></div>
+        <p id="lora-note" role="status" hidden></p>
+      </section>
+      <fieldset class="sizes">
+        <legend>画像サイズ</legend>
+        <label>
+          <input type="radio" name="size" value="1024x1024" checked>
+          <span class="shape square"></span>正方形<small>1024 × 1024</small>
+        </label>
+        <label>
+          <input type="radio" name="size" value="832x1216">
+          <span class="shape portrait"></span>縦長<small>832 × 1216</small>
+        </label>
+        <label>
+          <input type="radio" name="size" value="1216x832">
+          <span class="shape wide"></span>横長<small>1216 × 832</small>
+        </label>
+      </fieldset>
+      <fieldset class="steps">
+        <legend>ステップ数 <small id="model-profile"></small><small id="cfg" aria-live="polite">CFG 1</small></legend>
+        <label><input type="radio" name="steps" value="8" checked><span>8</span></label>
+        <label><input type="radio" name="steps" value="10"><span>10</span></label>
+        <label><input type="radio" name="steps" value="12"><span>12</span></label>
+        <p id="four-note" aria-live="polite" hidden></p>
+      </fieldset>
+      <section class="seed-settings">
+        <div id="batch-settings">
+          <label for="batch-count">生成枚数</label>
+          <select id="batch-count" disabled>
+            <option value="1" selected>1枚</option>
+            <option value="2">2枚</option>
+            <option value="3">3枚</option>
+            <option value="4">4枚</option>
+            <option value="5">5枚</option>
+            <option value="6">6枚</option>
+            <option value="7">7枚</option>
+            <option value="8">8枚</option>
+          </select>
+        </div>
+        <div class="seed-field">
+          <label for="seed">シード値</label>
+          <div class="seed-input">
+            <input id="seed" name="seed" type="text" inputmode="numeric" maxlength="10" aria-describedby="batch-hint"
+              pattern="[0-9]{1,10}" placeholder="ランダム" title="空欄でランダム、数値を入れると固定">
+            <button id="random" type="button" aria-label="シード値をランダムに戻す" title="ランダムに戻す">
+              <svg aria-hidden="true"><use href="#dice"/></svg>
+            </button>
+          </div>
+        </div>
+        <p id="batch-hint" hidden></p>
+      </section>
+      <div class="actions">
+        <p id="reason" role="status" hidden></p>
+        <p id="error" role="alert" hidden></p>
+        <button id="generate" type="submit" disabled aria-keyshortcuts="Control+Enter Meta+Enter">
+          <svg aria-hidden="true"><use href="#spark"/></svg>
+          <span id="action">画像を生成</span>
+          <kbd>Ctrl + Enter</kbd>
+        </button>
+      </div>
+    </form>
+    <section class="viewer" aria-label="プレビュー">
+      <div class="canvas">
+        <div id="picture"></div>
+        <div id="empty" class="center" hidden>
+          <svg aria-hidden="true"><use href="#landscape"/></svg>
+          <p id="hint"></p>
+        </div>
+        <div id="progress" class="center" hidden>
+          <span class="spinner"></span><p>画像を生成中 <span id="elapsed"></span></p>
+        </div>
+      </div>
+      <section id="batch-panel" aria-label="生成した候補" hidden>
+        <div class="batch-heading">
+          <strong id="batch-status" role="status"></strong>
+          <button type="button" id="batch-review" aria-haspopup="dialog" hidden>指定を確認</button>
+          <button type="button" id="batch-compare" aria-haspopup="dialog" hidden>
+            <svg aria-hidden="true"><use href="#icon-grid"/></svg>候補を比較
+          </button>
+          <button type="button" id="batch-stop" hidden>この1枚で停止</button>
+          <button type="button" id="batch-resume" title="最初の設定とシードで未生成分を続けます" hidden>未生成分を続ける</button>
+          <button type="button" id="batch-retry" title="最初の設定とシードで失敗分だけを試します" hidden>失敗分だけ再試行</button>
+          <button type="button" id="batch-close" title="表示中の画像と前回の画像、保存したPNGは残ります" hidden>一覧を閉じる</button>
+        </div>
+        <p id="batch-error" role="alert" hidden></p>
+        <div id="batch-list" role="group" aria-label="候補をプレビューに表示"></div>
+        <div id="batch-save-bar" class="save-bar" hidden></div>
+      </section>
+      <div class="toolbar">
+        <button type="button" id="compare" aria-controls="picture" hidden>前回を見る</button>
+        <div class="details">
+          <span id="kind">プレビュー</span>
+          <span id="work-mark" hidden>★付き</span>
+          <span id="dimensions"></span>
+          <span id="timing" hidden><svg aria-hidden="true"><use href="#time"/></svg><span></span></span>
+          <button id="reuse" type="button" title="このシード値を使う" hidden>
+            <svg aria-hidden="true"><use href="#icon-reuse"/></svg><span></span>
+          </button>
+        </div>
+        <div class="edit-tools">
+          <input id="png-file" type="file" accept="image/png,.png" hidden>
+          <button type="button" id="open-png" aria-haspopup="dialog" title="1024×1024、832×1216、1216×832のPNGを部分修正">
+            <svg aria-hidden="true"><use href="#icon-folder"/></svg>PNGを開く
+          </button>
+          <button type="button" id="inpaint" aria-haspopup="dialog" hidden>
+            <svg aria-hidden="true"><use href="#icon-brush"/></svg>部分修正
+          </button>
+          <button type="button" id="recipe-open" aria-haspopup="dialog" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l5 5v13H3V3zM7 3v6h9V3M7 21v-8h10v8"/></svg>条件を保存
+          </button>
+          <button type="button" id="finish-open" aria-haspopup="dialog" hidden>この1枚を保存</button>
+        </div>
+        <div class="tools">
+          <button type="button" id="zoom" hidden title="拡大表示" aria-label="拡大表示">
+            <svg aria-hidden="true"><use href="#expand"/></svg>
+          </button>
+          <a id="download" hidden title="PNGをダウンロード" aria-label="PNGをダウンロード" download>
+            <svg aria-hidden="true"><use href="#icon-download"/></svg>
+          </a>
+        </div>
+      </div>
+      <section id="work-panel" aria-label="一般向けの制作記録" hidden>
+        <div class="work-info">
+          <div class="work-line">
+            <span id="work-status" role="status"></span>
+            <strong id="work-time"></strong>
+            <button type="button" id="work-pause" hidden>休止</button>
+            <button type="button" id="works-open" aria-haspopup="dialog">
+              <svg aria-hidden="true"><use href="#icon-grid"/></svg>作品一覧
+            </button>
+          </div>
+          <p id="work-hint"></p>
+        </div>
+        <div class="work-actions">
+          <button type="button" id="work-start">計測を開始</button>
+          <button type="button" id="work-undo" hidden>記録を取り消す</button>
+          <button type="button" id="work-accept" title="この絵に星を付けて計測を終了します。完成品の保存に星は不要です。" hidden>★を付ける</button>
+          <button type="button" id="work-skip" hidden>見送り</button>
+          <button type="button" id="work-stop" hidden>中断</button>
+          <button type="button" id="work-stats" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9m7 11V4m7 16v-7"/></svg>集計
+          </button>
+        </div>
+      </section>
+      <section id="adult-panel" aria-label="成人向けの操作" hidden>
+        <div>
+          <div class="adult-summary">
+            <strong>成人向け</strong>
+            <label id="adult-mark-control" hidden>このタブの印
+              <select id="adult-mark" autocomplete="off">
+                <option value="none">未分類</option>
+                <option value="hold">保留</option>
+                <option value="accepted">★付き</option>
+              </select>
+            </label>
+          </div>
+          <p>印は一覧の絞り込み用です。保存に印は不要です。</p>
+        </div>
+        <div class="adult-actions">
+          <button type="button" id="adult-guide" aria-haspopup="dialog">モデルと修正の目安</button>
+          <button type="button" id="adult-history" aria-haspopup="dialog">
+            <svg aria-hidden="true"><use href="#icon-list"/></svg>このタブの一覧
+          </button>
+        </div>
+      </section>
+      <p id="announcement" class="sr-only" role="status"></p>
+    </section>
+  </main>
+  <dialog id="phone-dialog" class="extra-panel" aria-labelledby="phone-title">
+    <header class="row">
+      <h2 id="phone-title">iPhoneで使う</h2>
+      <button type="button" id="phone-close" aria-label="閉じる">×</button>
+    </header>
+    <div class="extra-body">
+      <p id="phone-status" role="status">接続を確認中…</p>
+      <div id="phone-setup" hidden>
+        <div id="phone-modes" role="group" aria-label="接続方法">
+          <button type="button" id="phone-home" aria-pressed="true">自宅のWi-Fi</button>
+          <button type="button" id="phone-remote" aria-pressed="false">外出先 · Tailscale</button>
+        </div>
+        <div id="phone-lan">
+          <p>iPhoneをPCと同じ自宅のWi-Fiにつないでください。PCは有線でも使えます。</p>
+          <label>PCのアドレス<select id="phone-address" autocomplete="off"></select></label>
+          <p>通信はHTTPで暗号化されません。公共・共有Wi-Fiでは開始しないでください。</p>
+        </div>
+        <div id="phone-vpn" hidden>
+          <p>PCとiPhoneで同じアカウントのTailscaleをオンにします。4G・5Gでも通信はVPN内で暗号化されます。</p>
+          <div class="phone-actions">
+            <a href="/phone-guide.html#tailscale" target="_blank" rel="noopener noreferrer">初回の設定手順 ↗</a>
+            <button type="button" id="phone-refresh">端末を再確認</button>
+          </div>
+          <p id="phone-hint" role="status"></p>
+          <label id="phone-devices" hidden>接続を許可するiPhone<select id="phone-device" autocomplete="off"></select></label>
+        </div>
+        <p>接続した1台から、画像の生成と両区分の完成品の閲覧ができます。接続は最長8時間です。</p>
+        <label class="phone-consent"><input type="checkbox" id="phone-trusted" autocomplete="off"><span id="phone-confirm">信頼できる自宅のネットワークです</span></label>
+        <button type="button" id="phone-start" class="extra-submit" disabled>接続を開始してQRコードを表示</button>
+      </div>
+      <p id="phone-route" hidden></p>
+      <div id="phone-pair" hidden>
+        <canvas id="phone-qr" aria-label="接続用のQRコード"></canvas>
+        <p>iPhoneのカメラで読み取り、リンクをタップしてください。</p>
+        <p>手入力する場合はSafariで次のアドレスを開き、8桁の番号を入力します。</p>
+        <code id="phone-url"></code>
+        <strong id="phone-code"></strong>
+      </div>
+      <p id="phone-connected" hidden>この画面を閉じても接続は続きます。終了するときは下のボタンを押すか、画像スタジオを終了してください。</p>
+      <p id="phone-error" role="alert" hidden></p>
+      <button type="button" id="phone-stop" hidden>iPhone接続を終了</button>
+      <details>
+        <summary>つながらないとき</summary>
+        <p>自宅では同じルーターへの接続、外出先では両端末のTailscaleと選んだiPhoneのアドレスを確認してください。<a href="/phone-guide.html#trouble" target="_blank" rel="noopener noreferrer">iPhone接続の手順</a></p>
+      </details>
+    </div>
+  </dialog>
+  <template id="save-controls">
+    <label class="save-all"><input type="checkbox" autocomplete="off">すべて選択</label>
+    <span class="save-message" role="status"></span>
+    <div class="save-actions">
+      <select aria-label="完成品のサイズ" autocomplete="off">
+        <option value="1">原寸</option>
+        <option value="2">縦横2倍</option>
+      </select>
+      <button type="button" class="save-checked" disabled>完成品に保存</button>
+    </div>
+  </template>
+  <dialog id="compare-dialog" aria-labelledby="compare-title" aria-describedby="compare-help">
+    <header class="compare-header">
+      <h2 id="compare-title"><svg aria-hidden="true"><use href="#icon-grid"/></svg>候補を比較</h2>
+      <span id="compare-status" role="status"></span>
+      <div class="compare-zoom" role="group" aria-label="すべての候補の表示倍率">
+        <button type="button" id="compare-out" aria-label="縮小" title="縮小（−）">−</button>
+        <span id="compare-scale"></span>
+        <button type="button" id="compare-in" aria-label="拡大" title="拡大（＋）">＋</button>
+        <button type="button" id="compare-fit" title="全体を表示（0）">全体</button>
+        <button type="button" id="compare-actual" title="原寸で表示（1）">原寸</button>
+      </div>
+      <button type="button" id="compare-close" title="選ばずに閉じる（Esc）" aria-label="比較を閉じる" autofocus>×</button>
+    </header>
+    <div id="compare-grid"></div>
+    <footer class="compare-footer">
+      <div id="compare-nav" hidden>
+        <button type="button" id="compare-prev" aria-label="前へ"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <span id="compare-page"></span>
+        <div id="compare-strip" role="group" aria-label="比較相手を選択"></div>
+        <button type="button" id="compare-next" aria-label="次へ"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <p id="compare-help"></p>
+      <div id="compare-save-bar" class="save-bar" hidden></div>
+    </footer>
+  </dialog>
+  <template id="compare-card">
+    <section class="compare-card">
+      <div class="compare-view"><img draggable="false" alt=""></div>
+      <div class="compare-caption">
+        <strong class="compare-number"></strong>
+        <span class="compare-seed"></span>
+        <button type="button" class="compare-pin">
+          <svg aria-hidden="true"><use href="#icon-pin"/></svg><span>固定</span>
+        </button>
+        <button type="button" class="compare-use">開く</button>
+      </div>
+    </section>
+  </template>
+  <dialog class="adult-dialog" id="adult-guide-dialog" aria-labelledby="adult-guide-title">
+    <header class="row">
+      <h2 id="adult-guide-title">モデルと修正の目安</h2>
+      <button type="button" class="dialog-close" id="adult-guide-close" aria-label="閉じる" autofocus>×</button>
+    </header>
+    <div class="adult-body">
+      <p>場面に合わせてモデルとステップ数を選べます。選んでも生成は始まりません。</p>
+      <div class="adult-choices">
+        <button type="button" id="choose-four">
+          <strong>4Step <small>4ステップ</small></strong>
+          <span>カップを持つ手や二人の横顔を、短時間で試すときに。</span>
+        </button>
+        <button type="button" id="choose-int8">
+          <strong>Turbo INT8 <small>8ステップ</small></strong>
+          <span>二人を描き分ける手渡しや、足元まで入れる全身に。</span>
+        </button>
+      </div>
+      <p class="adult-note">各場面5組での目安です。全身では床の靴について指定を重ねると、余分な靴が描かれました。</p>
+      <h3>原画を残して直す</h3>
+      <p>指先など一部だけが気になるときは、直す場所とその周囲を塗って確認します。初期値は0.65。試験ではTurbo INT8の8ステップ、強度0.75で12枚中4枚の問題を直せました。</p>
+      <p>気に入った絵はそのまま残しましょう。見切れや人物の配置を直すなら、構図の指定やシードを変えて再生成します。</p>
+      <h3>保存と再開</h3>
+      <p>生成と修正のたびに <code>output/adult/日付/</code> に別々のPNGを保存します。次回は成人向けに切り替え、「PNGを開く」で区分を確認すると部分修正を始められます。</p>
+      <p class="adult-note">文章を繰り返し使うには「お気に入り」、設定や修正範囲も残すには結果の「条件を保存」を使います。</p>
+    </div>
+  </dialog>
+  <dialog class="adult-dialog" id="adult-list-dialog" aria-labelledby="adult-list-title" aria-describedby="adult-list-help">
+    <header class="row">
+      <h2 id="adult-list-title">このタブの一覧 <small>成人向け</small></h2>
+      <button type="button" class="dialog-close" id="adult-close" aria-label="閉じる" autofocus>×</button>
+    </header>
+    <div class="adult-body">
+      <p id="adult-list-help">番号を選ぶとプレビューに戻ります。「このタブの印」で星を付けたり、保留にしたりできます。</p>
+      <section id="adult-family" aria-label="選択中の画像と修正の履歴" hidden></section>
+      <div id="adult-filters" role="group" aria-label="このタブの印で絞り込み">
+        <button type="button" value="all" aria-pressed="true">すべて</button>
+        <button type="button" value="accepted" aria-pressed="false">★付き</button>
+        <button type="button" value="hold" aria-pressed="false">保留</button>
+        <button type="button" value="none" aria-pressed="false">未分類</button>
+      </div>
+      <p id="adult-no-items" role="status" hidden></p>
+      <div id="adult-items"></div>
+      <p class="adult-note">新しい順に最大100件。区分を離れるか、ページを再読み込みすると一覧と印は消えます。保存したPNGは残ります。</p>
+    </div>
+  </dialog>
+  <dialog id="review-dialog" aria-labelledby="review-title" aria-describedby="review-guide">
+    <header class="row">
+      <h2 id="review-title">候補の指定を確認</h2>
+      <button type="button" id="review-close" aria-label="候補の確認を閉じる">×</button>
+    </header>
+    <div class="review-body">
+      <div class="review-targets" role="group" aria-label="希望する条件">
+        <strong>希望</strong>
+        <label>人数<select id="review-people"></select></label>
+        <label>小物<select id="review-object"></select></label>
+        <label>個数<select id="review-count"></select></label>
+        <label>服の色<select id="review-color"></select></label>
+        <label>調べる位置<select id="review-position"></select></label>
+      </div>
+      <p id="review-guide">人数と小物の数は絵を見て入力します。点線の枠で指定色が主要色かを推定します。背景や影で誤ったときは「目視」で訂正できます。保存のチェックは変わりません。</p>
+      <p id="review-tip" hidden>白い服は影や手前の小物で見落としやすいため、絵を見て確認してください。</p>
+      <div id="review-list"></div>
+      <footer>
+        <p id="review-summary" role="status"></p>
+        <button type="button" id="review-download" disabled>誤判定を保存</button>
+      </footer>
+      <p class="review-info">印と訂正はこの候補一覧だけに残ります。保存すると、誤判定した候補の番号と判定の向きだけをJSONでダウンロードします。</p>
+    </div>
+  </dialog>
+  <dialog id="restore-dialog" aria-labelledby="restore-title" aria-describedby="restore-intro">
+    <header class="row">
+      <h2 id="restore-title">制作条件を開く</h2>
+      <button id="restore-close" type="button" aria-label="制作条件の読み込みを閉じる">×</button>
+    </header>
+    <div class="restore-body">
+      <p id="restore-intro"></p>
+      <code id="restore-path"></code>
+      <div class="restore-picker">
+        <label class="restore-file-picker">
+          <input id="restore-file" type="file" accept="application/json,.json" aria-label="保存済みのconditions.jsonを選ぶ">
+          <span id="restore-filename">JSONを選ぶ</span>
+        </label>
+        <button id="restore-inspect" type="button" disabled>条件を照合</button>
+      </div>
+      <p id="restore-status" role="status"></p>
+      <p id="restore-error" role="alert" hidden></p>
+      <section id="restore-report" hidden>
+        <table>
+          <caption id="restore-kind"></caption>
+          <thead><tr><th>項目</th><th>現在</th><th>保存時</th></tr></thead>
+          <tbody id="restore-values"></tbody>
+        </table>
+        <p id="restore-warnings"></p>
+        <p id="restore-note"></p>
+        <button id="restore-apply" type="button" hidden></button>
+      </section>
+    </div>
+  </dialog>
+  <dialog class="extra-panel" id="model-dialog" aria-labelledby="model-title">
+    <header class="row">
+      <h2 id="model-title">モデル一覧</h2>
+      <button type="button" id="model-close" aria-label="閉じる">×</button>
+    </header>
+    <div class="extra-body">
+      <p>選ぶと推奨のステップ数、CFG、サンプラーを適用します。非対応のLoRAは選択から外れます。</p>
+      <div class="row">
+        <input type="search" id="model-search" placeholder="モデル名・系統で検索" aria-label="モデル名・系統で検索" autocomplete="off">
+        <small id="model-count" role="status"></small>
+      </div>
+      <div id="model-grid"></div>
+      <p id="model-hint"></p>
+    </div>
+  </dialog>
+  <dialog class="extra-panel" id="favorites-dialog" aria-labelledby="favorites-title">
+    <header class="row">
+      <h2 id="favorites-title"><svg aria-hidden="true"><use href="#icon-star"/></svg>お気に入り<span id="favorites-mode"></span></h2>
+      <button type="button" id="favorites-close" aria-label="閉じる">×</button>
+    </header>
+    <div class="extra-body">
+      <form id="favorite-form" autocomplete="off">
+        <div class="row">
+          <label for="favorite-text" id="favorite-label">入力中のプロンプト</label>
+          <button type="button" class="text-button" id="favorite-cancel" hidden>編集をやめる</button>
+        </div>
+        <textarea id="favorite-text" rows="3" maxlength="2000" spellcheck="false" placeholder="保存する文章を入力"></textarea>
+        <div class="row">
+          <input id="favorite-name" aria-label="お気に入りの名前" maxlength="80" placeholder="名前（省略すると本文の先頭）">
+          <button id="favorite-save" class="extra-submit" type="submit">保存</button>
+        </div>
+        <p>名前と本文をこのブラウザーに区分別に保存します。「使う」で入力欄の本文だけを置き換えます。</p>
+        <p id="favorite-message" role="status" hidden></p>
+      </form>
+      <div class="row">
+        <strong id="favorites-count"></strong>
+        <input type="search" id="favorites-search" aria-label="お気に入りを検索" placeholder="名前・本文を検索" autocomplete="off">
+      </div>
+      <p id="favorites-empty"></p>
+      <div id="favorites-list"></div>
+    </div>
+  </dialog>
+  <dialog class="extra-panel" id="translate-dialog" aria-labelledby="translate-title">
+    <header class="row">
+      <h2 id="translate-title">日本語からプロンプトを作成</h2>
+      <button type="button" id="translate-close" aria-label="閉じる">×</button>
+    </header>
+    <div class="extra-body">
+      <p>PC内の言語モデルで変換します。<span id="translate-context"></span></p>
+      <div class="row">
+        <label for="translate-text">描きたい場面 <small id="translate-mode"></small></label>
+        <span id="translate-count"></span>
+      </div>
+      <textarea id="translate-text" rows="4" maxlength="1000" spellcheck="false" autocomplete="off"
+        aria-describedby="translate-count" placeholder="例　夕暮れの海辺で、白いシャツの女性が髪を押さえながら振り返る。"></textarea>
+      <div class="translate-options">
+        <label for="translate-format">出力形式</label>
+        <select id="translate-format" autocomplete="off">
+          <option value="auto">自動</option>
+          <option value="sentence">英語の文章</option>
+          <option value="tags">英語のタグ</option>
+        </select>
+        <button class="extra-submit" type="button" id="translate-run" disabled>変換する</button>
+        <button type="button" id="translate-cancel" hidden>取り消す</button>
+      </div>
+      <p id="translate-status" role="status"></p>
+      <div class="row">
+        <label for="translate-preview">変換結果を確認・編集</label>
+        <span id="translate-result-count"></span>
+      </div>
+      <textarea id="translate-preview" rows="5" maxlength="2000" spellcheck="false" autocomplete="off"
+        aria-describedby="translate-result-count" placeholder="ここに英語のプロンプトが表示されます。" disabled></textarea>
+      <p>「プロンプトに反映」で現在の本文を置き換えます。画像の生成は手動です。</p>
+      <div class="draft-buttons">
+        <button id="translate-copy" type="button" disabled>コピー</button>
+        <button class="extra-submit" id="translate-apply" type="button" disabled>プロンプトに反映</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="extra-panel" id="draft-dialog" aria-labelledby="draft-title">
+    <header class="row">
+      <h2 id="draft-title">選択肢で組み立てる</h2>
+      <button type="button" id="draft-close" aria-label="閉じる">×</button>
+    </header>
+    <div class="extra-body">
+      <div id="draft-fields"></div>
+      <p id="draft-pair" hidden>女性は左、男性は右です。服と色は左の女性に適用します。</p>
+      <label for="draft-extra">追加の指示 <small>任意・翻訳せずそのまま追加</small></label>
+      <textarea id="draft-extra" rows="2" maxlength="2000" spellcheck="false" autocomplete="off"
+        placeholder="髪や目の特徴、場面の詳細、タグなど"></textarea>
+      <div class="row">
+        <label for="draft-preview">文章案を確認・編集</label>
+        <span id="draft-count"></span>
+      </div>
+      <textarea id="draft-preview" rows="4" maxlength="2000" spellcheck="false" autocomplete="off"
+        aria-describedby="draft-count draft-tip"></textarea>
+      <p id="draft-tip">選択や追加の指示を変えると文章案を作り直します。反映すると現在の本文が置き換わります。画像の生成は手動です。</p>
+      <p id="draft-status" role="status"></p>
+      <div class="draft-buttons">
+        <button id="draft-copy" type="button">コピー</button>
+        <button class="extra-submit" id="draft-apply" type="button">プロンプトに反映</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="extra-panel" id="finish-dialog" aria-labelledby="finish-title">
+    <header class="row">
+      <h2 id="finish-title">この1枚を完成品フォルダに保存</h2>
+      <button type="button" id="finish-close" aria-label="閉じる">×</button>
+    </header>
+    <div class="extra-body">
+      <div class="row">
+        <select id="finish-scale" aria-label="書き出しサイズ" autocomplete="off">
+          <option value="1">元の大きさ</option>
+          <option value="2">縦横を2倍</option>
+        </select>
+        <span id="finish-size"></span>
+        <button class="text-button" type="button" id="finish-zoom">等倍で見る</button>
+      </div>
+      <div id="finish-stage" tabindex="0" aria-label="書き出しプレビュー"></div>
+      <p>2倍では画素を補間します。顔や線の見え方を等倍で確認してから選んでください。</p>
+      <p id="finish-status" role="status"></p>
+      <button class="extra-submit" id="finish-save" type="button" disabled>完成品に保存</button>
+    </div>
+  </dialog>
+  <dialog id="recipe-dialog" aria-labelledby="recipe-title" aria-describedby="recipe-note">
+    <header class="row">
+      <h2 id="recipe-title">制作条件を保存</h2>
+      <button type="button" id="recipe-close" aria-label="閉じる" autofocus>×</button>
+    </header>
+    <div class="recipe-body">
+      <div class="row"><strong id="recipe-kind"></strong><span id="recipe-mode"></span></div>
+      <dl id="recipe-values"></dl>
+      <p id="recipe-note"></p>
+      <label id="recipe-consent">
+        <input type="checkbox" autocomplete="off" id="recipe-prompt">
+        <span id="recipe-label"></span>
+      </label>
+      <p id="recipe-warning">チェックした場合のみ、使用した文章もJSONに平文で保存します。</p>
+      <p id="recipe-error" role="alert" hidden></p>
+      <div id="recipe-success" role="status" hidden></div>
+      <button id="recipe-submit" type="button">本文なしで保存</button>
+    </div>
+  </dialog>
+  <dialog id="works-dialog" aria-labelledby="works-title">
+    <header class="row">
+      <h2 id="works-title"><svg aria-hidden="true"><use href="#icon-grid"/></svg>作品一覧 <small>一般向け</small></h2>
+      <button type="button" id="works-close" aria-label="一覧を閉じる" autofocus>×</button>
+    </header>
+    <div class="works-browser">
+      <div class="works-catalog">
+        <div id="works-filters" role="group" aria-label="作品の絞り込み">
+          <button type="button" id="works-all" value="all">すべて</button>
+          <button type="button" id="works-accepted" value="accepted">★付き</button>
+          <button type="button" id="works-held" value="held">保留</button>
+          <button type="button" id="works-unmarked" value="unmarked">未分類</button>
+        </div>
+        <div class="works-scroll">
+          <div id="works-list" role="group" aria-label="新しい順の作品"></div>
+          <p id="works-empty" role="status" hidden></p>
+        </div>
+        <div class="works-paging">
+          <button type="button" id="works-prev">前へ</button>
+          <span id="works-count" role="status"></span>
+          <button type="button" id="works-next">次へ</button>
+        </div>
+      </div>
+      <section id="works-detail" aria-label="選択中の作品" hidden>
+        <div class="row">
+          <strong id="works-name"></strong>
+          <span id="works-status"></span>
+        </div>
+        <div id="works-picture"></div>
+        <div class="works-actions">
+          <button type="button" id="works-use">プレビューで開く</button>
+          <button type="button" id="works-hold">保留にする</button>
+        </div>
+        <div class="works-actions" id="works-links">
+          <button type="button" id="works-original">原画に戻る</button>
+          <button type="button" id="works-parent">修正前を見る</button>
+        </div>
+        <input type="file" accept="image/png,.png" id="works-source" hidden>
+        <p id="works-error" role="alert" hidden></p>
+        <p id="works-note"></p>
+        <section id="works-family">
+          <h3>同じ制作の画像</h3>
+          <div id="works-related"></div>
+        </section>
+      </section>
+    </div>
+    <footer id="works-info"></footer>
+  </dialog>
+  <dialog id="work-dialog" aria-labelledby="work-title">
+    <header class="row">
+      <h2 id="work-title">制作の集計 <small>一般向け</small></h2>
+      <button id="work-close" type="button" aria-label="集計を閉じる" autofocus>×</button>
+    </header>
+    <div class="work-body">
+      <p class="work-sub">このブラウザーで決定した制作の累計</p>
+      <dl class="work-totals">
+        <div><dt>★付き1枚あたり</dt><dd id="sum-per-image"></dd></div>
+        <div><dt>★を付けた割合</dt><dd id="sum-rate"></dd></div>
+        <div><dt>初回で★</dt><dd id="sum-first"></dd></div>
+      </dl>
+      <dl class="work-counts">
+        <div><dt>★付き</dt><dd id="sum-accepted"></dd></div>
+        <div><dt>見送り</dt><dd id="sum-skipped"></dd></div>
+        <div><dt>中断</dt><dd id="sum-stopped"></dd></div>
+        <div><dt>再生成</dt><dd id="sum-retries"></dd></div>
+        <div><dt>部分修正</dt><dd id="sum-edits"></dd></div>
+        <div><dt>処理失敗</dt><dd id="sum-failures"></dd></div>
+      </dl>
+      <table aria-label="制作時間の内訳">
+        <thead><tr><th>時間の内訳</th><th id="work-scope">今回</th><th>決定済み合計</th></tr></thead>
+        <tbody id="work-times"></tbody>
+      </table>
+      <p id="work-caption" class="work-sub"></p>
+      <details>
+        <summary>計測と保存の仕組み</summary>
+        <p>制作の準備から測るときは「計測を開始」。未開始なら生成時か部分修正を開いた時に始まります。次の決定までの生成は同じ制作に含みます。</p>
+        <p>作業時間は実経過から休止を除いた時間です。休止中やタブが非表示の間も、実行中の処理は待ち時間に含みます。エンジン処理と失敗の待ちは、画面待ちの内数です。強度比較は最大3回の修正として数えます。</p>
+        <p>「★を付ける」でこの絵に星を付けて計測を終了します。完成品への保存は星の有無や計測に影響しません。</p>
+        <p>★付き1枚あたりは見送り・中断も含む総作業時間を星付きの枚数で割ります。「初回で★」は通常生成を試した制作のうち、再生成や修正をせずに星を付けた割合です。</p>
+        <p>区分変更・再読み込み・ページ終了時は、計測中の制作を中断として記録します。保存するのは時間・件数・決定と、重複を防ぐPNGの照合値だけです。画像や本文は集計に保存しません。</p>
+      </details>
+      <p id="work-warning" role="alert" hidden></p>
+      <div class="work-reset">
+        <button type="button" id="work-reset">集計をリセット</button>
+        <div id="work-confirm" hidden>
+          <span>このブラウザーの集計と星印を消します。PNGは残ります。</span>
+          <button type="button" id="work-keep">戻る</button>
+          <button type="button" id="work-clear">集計を消す</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="detail" aria-label="拡大表示">
+    <button id="close" type="button" aria-label="閉じる" autofocus>×</button>
+  </dialog>
+  <dialog id="png-dialog" aria-labelledby="png-title" aria-describedby="png-action png-note">
+    <h2 id="png-title"></h2>
+    <p id="png-action"></p>
+    <p id="png-note">画像の内容は自動判定されません。区分が違う場合はキャンセルし、区分を切り替えてから選び直してください。</p>
+    <form method="dialog" class="paint-actions">
+      <button id="png-cancel" value="cancel" autofocus>キャンセル</button>
+      <button id="png-confirm" value="confirm"></button>
+    </form>
+  </dialog>
+  <dialog id="inpaint-dialog" aria-labelledby="inpaint-title">
+    <div class="paint-header">
+      <svg aria-hidden="true"><use href="#icon-brush"/></svg>
+      <h2 id="inpaint-title">部分修正</h2>
+      <span id="paint-dimensions"></span>
+      <button type="button" id="paint-pause" hidden>休止</button>
+      <button type="button" id="paint-close" aria-label="部分修正を閉じる">×</button>
+    </div>
+    <div class="paint-layout">
+      <section class="paint-workspace" aria-label="範囲を塗る">
+        <div class="paint-tools" id="mask-tools">
+          <div role="group" aria-label="描画ツール">
+            <button id="brush" type="button" aria-pressed="true" autofocus>
+              <svg aria-hidden="true"><use href="#icon-brush"/></svg>ブラシ
+            </button>
+            <button id="eraser" type="button" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#icon-eraser"/></svg>消しゴム
+            </button>
+            <button id="flood" type="button" aria-pressed="false" title="色の近いひと続きの範囲を選ぶ">輪郭</button>
+            <button id="protect" type="button" aria-pressed="false" title="描き直さない部分を水色で固定">保護</button>
+            <button id="pan" type="button" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#icon-pan"/></svg>移動
+            </button>
+          </div>
+          <div>
+            <button type="button" id="undo-mask" title="1操作戻す（Ctrl + Z）" aria-label="1操作戻す" disabled>
+              <svg aria-hidden="true"><use href="#icon-reuse"/></svg>
+            </button>
+            <button type="button" id="clear-mask" title="保護は残して修正範囲を消去" disabled>選択消去</button>
+          </div>
+        </div>
+        <div class="paint-tools" id="mask-preview" hidden>
+          <span id="mask-preview-label" role="status"></span>
+          <div>
+            <button type="button" id="mask-reject">やめる</button>
+            <button type="button" id="mask-accept">範囲を確定</button>
+          </div>
+        </div>
+        <div class="paint-tools" id="strength-bar" hidden>
+          <div id="strength-options" role="group" aria-label="表示する画像"></div>
+          <span class="paint-hint">← → で切り替え</span>
+        </div>
+        <div id="mask-stage">
+          <div id="mask-layers">
+            <canvas id="paint-source" aria-hidden="true"></canvas>
+            <canvas id="mask" aria-label="描き直す部分を塗ってください"></canvas>
+            <canvas id="mask-guard" aria-hidden="true"></canvas>
+          </div>
+          <div id="brush-cursor" hidden></div>
+        </div>
+        <div class="paint-tools paint-view">
+          <label for="brush-size" id="brush-label">ブラシ径</label>
+          <input type="range" id="brush-size" min="4" max="384" value="64" step="1">
+          <output for="brush-size" id="brush-value">64 px</output>
+          <label for="flood-delta" id="flood-label" hidden>色の許容差</label>
+          <input type="range" id="flood-delta" form="inpaint-form" min="0" max="160" value="36" hidden>
+          <output id="flood-value" for="flood-delta" hidden>36</output>
+          <span id="mask-pan-tip" class="paint-hint" hidden>ドラッグで移動</span>
+          <button id="strength-focus" type="button" hidden>
+            <svg aria-hidden="true"><use href="#expand"/></svg>修正箇所を拡大
+          </button>
+          <div role="group" aria-label="表示倍率">
+            <button type="button" id="zoom-out" aria-label="縮小">−</button>
+            <button type="button" id="fit-mask" title="全体表示に戻す">100%</button>
+            <button type="button" id="zoom-in" aria-label="拡大">＋</button>
+          </div>
+        </div>
+      </section>
+      <form id="inpaint-form" autocomplete="off" novalidate>
+        <div>
+          <div class="row">
+            <strong>修正範囲</strong><output id="mask-coverage"></output>
+          </div>
+          <p id="mask-hint" class="paint-hint" aria-live="polite"></p>
+          <button id="release-guard" type="button" class="text-button" hidden>水色の保護を解除</button>
+          <button id="restore-mask" type="button" class="text-button" hidden>前回の範囲を使う</button>
+          <details id="mask-details">
+            <summary>手元の塗り方・境界・マスクの保存と読込</summary>
+            <p class="paint-hint"><strong>手を残す</strong>　指や袖を「保護」で固定して、余分な小物だけを塗ります。</p>
+            <p class="paint-hint"><strong>手を動かす</strong>　持ち替える側の手、袖口、小物と移動先をまとめて塗ります。</p>
+            <div class="row">
+              <label for="mask-radius">境界の幅</label><output id="radius-value" for="mask-radius">3 px</output>
+            </div>
+            <input type="range" id="mask-radius" min="1" max="24" value="3">
+            <div class="mask-actions">
+              <button type="button" id="shrink-mask" disabled>狭める</button>
+              <button type="button" id="grow-mask" disabled>広げる</button>
+              <button type="button" id="load-mask">マスク読込</button>
+              <button type="button" id="save-mask" disabled>マスク保存</button>
+            </div>
+            <input type="file" id="mask-file" accept="image/png" hidden>
+            <p class="paint-hint">同じ寸法の白黒PNGを使います。白が修正範囲です。読込時は水色の保護を残し、赤い範囲を置き換えます。保存するのは適用後の白黒マスクだけです。</p>
+          </details>
+        </div>
+        <section class="paint-writing">
+          <div class="row prompt-actions">
+            <label for="inpaint-prompt">修正用プロンプト</label>
+            <button type="button" id="paint-favorites-open" class="text-button favorite-trigger" aria-haspopup="dialog">
+              <svg aria-hidden="true"><use href="#icon-star"/></svg>お気に入り
+            </button>
+            <button type="button" id="copy-prompt" class="text-button">元の文章を使う</button>
+          </div>
+          <textarea id="inpaint-prompt" maxlength="2000" spellcheck="false" placeholder="仕上がりの様子を入力"></textarea>
+        </section>
+        <div>
+          <div class="row">
+            <label for="denoise">修正強度</label><output for="denoise" id="denoise-value">0.65</output>
+          </div>
+          <input type="range" id="denoise" min="0.25" max="1" step="0.05" value="0.65">
+          <div class="row paint-scale"><span>元の絵を保つ</span><span>大きく変える</span></div>
+        </div>
+        <div>
+          <label for="inpaint-seed">修正用シード値</label>
+          <input id="inpaint-seed" type="text" inputmode="numeric" maxlength="10" placeholder="ランダム">
+        </div>
+        <div>
+          <p id="paint-settings"></p>
+          <p class="paint-hint">元画像を残して、新しいPNGを保存します。</p>
+        </div>
+        <div>
+          <p id="inpaint-error" role="alert" hidden></p>
+          <div class="paint-actions">
+            <button type="button" id="inpaint-cancel">キャンセル</button>
+            <button type="submit" id="inpaint-submit">修正する</button>
+          </div>
+          <div id="strength-offer" hidden>
+            <button id="compare-strengths" type="button" aria-describedby="strength-plan">強度を比較</button>
+            <p class="paint-hint" id="strength-plan">0.55・0.75・0.95 で3枚生成し、別々のPNGに保存します。</p>
+          </div>
+        </div>
+      </form>
+      <section id="strength-results" aria-label="強度の比較結果" hidden>
+        <div>
+          <div class="row">
+            <h3>修正箇所</h3>
+            <span id="strength-seed"></span>
+          </div>
+          <p class="paint-hint">画像を選んで同じ位置で見比べられます。</p>
+        </div>
+        <div id="strength-tiles" role="group" aria-label="修正箇所の拡大画像"></div>
+        <div class="strength-summary">
+          <p id="strength-current" role="status"></p>
+          <p id="strength-saved" class="paint-hint"></p>
+          <p id="strength-error" role="alert" hidden></p>
+        </div>
+        <div class="paint-actions">
+          <button type="button" id="strength-back">範囲を直す</button>
+          <button type="button" id="strength-use">この画像を使う</button>
+        </div>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="gpu-dialog" aria-labelledby="gpu-title" aria-describedby="gpu-reason gpu-policy">
+    <h2 id="gpu-title">GPUの空きを待っています</h2>
+    <p id="gpu-reason" role="status"></p>
+    <p id="gpu-policy">10秒ごとに確認し、空き次第この設定で続けます。動画の処理には触れません。タブを離れると待機を取り消します。</p>
+    <div>
+      <button type="button" id="gpu-cancel" autofocus>待機を取り消す</button>
+      <button type="button" id="gpu-check">今すぐ再確認</button>
+    </div>
+  </dialog>
+</body>
+</html>

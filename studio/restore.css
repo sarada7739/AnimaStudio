@@ -1,0 +1,79 @@
+#restore-open { margin-left:auto; margin-right:12px; color:var(--ink); }
+.writing .row:has(#restore-open) { flex-wrap:wrap; gap:4px; }
+body:has(#restore-dialog[open]) { overflow:hidden; }
+#restore-dialog {
+  width:min(520px,94vw);
+  max-width:100vw;
+  max-height:94dvh;
+  padding:0;
+  border:1px solid #46484f;
+  border-radius:14px;
+  background:var(--panel);
+  color:var(--ink);
+  font-size:13px;
+  line-height:1.65;
+  overscroll-behavior:contain;
+}
+#restore-dialog::backdrop { background:#06070bcc; }
+#restore-dialog header { padding:10px 16px 10px 20px; border-bottom:1px solid var(--line); }
+#restore-dialog h2 { margin:0; font-size:17px; }
+#restore-dialog button { padding:7px 12px; background:#35363b; }
+#restore-dialog button:enabled:hover { filter:brightness(1.15); }
+#restore-dialog button:disabled { opacity:.55; }
+#restore-dialog #restore-close { background:transparent; width:36px; height:36px; font-size:22px; }
+.restore-body { padding:16px 20px 20px; overflow-wrap:anywhere; }
+#restore-path { display:block; margin-top:4px; color:var(--accent); }
+.restore-picker { display:flex; align-items:center; gap:10px; margin-top:14px; }
+.restore-file-picker {
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-width:0;
+  flex:1;
+  gap:8px;
+  border:1px solid #53545c;
+  border-radius:6px;
+  padding:7px 10px;
+  background:var(--field);
+  color:var(--ink);
+}
+#restore-file { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.restore-file-picker:focus-within { outline:2px solid var(--accent); outline-offset:2px; }
+.restore-file-picker:has(:disabled) { opacity:.55; }
+#restore-file:disabled { cursor:default; }
+.restore-file-picker::after { content:"選び直す"; margin-left:auto; color:var(--muted); font-size:11px; }
+.restore-file-picker:not(:has([data-selected]))::after { display:none; }
+#restore-filename { font-size:12px; }
+@media (max-width:360px) {
+  .restore-file-picker::after { display:none; }
+}
+#restore-error, #restore-warnings { color:#ffbc9a; white-space:pre-line; }
+#restore-status, #restore-note { color:#c4c5cd; font-size:12px; }
+#restore-dialog p:not(:empty):not(#restore-intro) { margin-top:12px; }
+#restore-report table {
+  width:100%;
+  table-layout:fixed;
+  background:var(--field);
+  border-spacing:0;
+  border-radius:8px;
+  font-size:12px;
+}
+#restore-kind { padding:12px 0 8px; text-align:left; font-weight:600; font-size:13px; }
+#restore-report th, #restore-report td { padding:5px 8px; text-align:left; font-weight:400; }
+#restore-report th { color:var(--muted); }
+#restore-report th:first-child { width:25%; }
+#restore-report thead th { border-bottom:1px solid var(--line); }
+#restore-report .changed td:last-child { color:var(--accent); font-weight:600; }
+#restore-dialog #restore-apply {
+  width:100%;
+  margin-top:16px;
+  min-height:42px;
+  background:var(--accent);
+  color:#30170d;
+  font-weight:600;
+}
+@media (max-width:480px) {
+  .restore-body { padding:14px; }
+  #restore-dialog header { padding:8px 12px 8px 14px; }
+  #restore-report th, #restore-report td { padding:4px 6px; }
+}
